@@ -21,7 +21,8 @@
 
 | 版 | 日付 | 担当者 | 内容 |
 |---|---|---|---|
-| 0.1 | 2026/11/24 | 藤井 | 新規作成 |
+| 0.1 | 2026/11/24 | 藤井 健 | 新規作成 |
+| 0.2 | 2026/12/01 | 藤井 健 | 第 0 章、第 1 章、第 2 章作成 |
 
 ---
 
@@ -150,7 +151,6 @@ Shrike-lite で MicroPython のプログラムを実行するために必要な 
 1. ドライブを開き、 INDEX.HTM と INFO_UF2.TXT の二つのファイルがあることを確認する。
 ![BOOTSELモード確認画面](../images/S1_BOOTSELMODE.png)
     >確認： INDEX.HTM と INFO_UF2.TXT が存在する場合、BOOTボタンを押しながらの接続は成功。  
-1. INFO_UF2.TXT：UF2ブートローダーに関する情報が記載されたテキストファイル。
 1. 次のリンクから **Shrike 公式 GitHub** の Releases ページ にアクセスする。  
 [Shrike 公式 GitHub](https://github.com/vicharak-in/shrike/releases)  
 1. Assets から **Shrike-lite-micropython.uf2** をダウンロードする。  
