@@ -79,43 +79,44 @@
 
 ## 6. デバッグ
 本章では Shrike-lite でのデバッグ手法について説明する。  
-なお、Shrike-lite では標準的な IDE に搭載されているブレークポイントやステップ実行といったコード上での確認は行うことは出来ない(但し、 Shrike-lite の機能を用いない Python 単体の実行確認は可能)。  
-マイコン側と FPGA 側ではデバッグ手法が異なるので分けて説明する。  
+なお、 Shrike-lite では標準的な IDE に搭載されているブレークポイントやステップ実行とによるコード上でのデバッグを行うことは出来ない。  
+ただし、  Shrike-lite の機能を使用しない Python 単体の実行確認は可能である。  
+また、マイコン側と FPGA 側ではデバッグ手法が異なるので分けて説明する。  
 ### 6.1 デバッガの接続(配線図・写真)
 Shrike-lite では ICE などのデバッグ用の機器は使用しない。それぞれ以下のツールを用いてデバッグを行う。  
-#### マイコン側
+#### 6.1.1 マイコン側
 Thonny を用いたスクリプト実行や値確認を行う。
-#### FPGA側
-Go Configure Software Hub を用いてのテストベンチによるシミュレーションの実行結果を確認する。  
+#### 6.1.2 FPGA側
+Go Configure Software Hub を使用し、テストベンチによるシミュレーションの実行結果を確認する。  
 なお、Go Configure Software Hub のインストール手順や詳しい使用方法については9章以降に記載する。  
 ### 6.2 デバッグの開始
-#### マイコン側 Thonnyから実行
+#### 6.2.1 マイコン側 Thonny から実行
 1. Thonny を起動し Shrike-lite と PC を接続する。  
-1. Shrike-lite または PC 内のファイルから実行したい Python スクリプトのファイルをダブルクリックしコードを表示する。  
+1. Shrike-lite または PC 内のファイルから実行したい Python スクリプトのファイルをダブルクリックしコードを開く。  
 ![実行スクリプト選択](../images/S3_SelectScript.png)  
-1. 画面左上のツールバーから緑色の再生ボタン **現在のスクリプトを実行** または **F5キー** の押下でスクリプトが実行される。  
+1. 画面左上のツールバーから緑色の再生ボタン **現在のスクリプトを実行** または **F5 キー** を押下するとスクリプトが実行される。  
 ![実行開始](../images/S3_ScriptRunGUI.png)   
-1. 実行中のスクリプトを停止する場合は　**Ctrlキー + Cキー** を押下で停止する。  
-停止した際にシェル画面には実行中だった行番号が表示される。  
+1. 実行中のスクリプトを停止する場合は　**Ctrl キー + C キー** を押下で停止する。  
+停止した際、シェル画面に中断位置の情報が表示される。  
 ![実行停止](../images/S3_ScriptStop.png)  
     >注意1：Ctrl キー + C キーでスクリプトを中断した場合、停止した位置から処理を再開することはできない。再実行する場合は、スクリプトを最初から実行する。  
-    >注意2：ツールバーの赤い STOP ボタン**バックエンドをストップ/リスタート**の押下で停止させると実行中の内部変数の状態も消去されるため停止は**Ctrl キー + C キー**を押下する。  
+    >注意2：ツールバーの赤い STOP ボタン「バックエンドをストップ/リスタート」の押下で停止させると実行中の内部変数の状態も消去されるため停止は**Ctrl キー + C キー**を押下する。  
     ![実行停止](../images/S3_ScriptStopNG.png)  
 
-1. スクリプト実行の際にコードが正しくない場合はスクリプトは停止し異常が見つかった箇所の行番号が表示される。  
+1. スクリプト実行の際にコードが正しくない場合はスクリプトは停止しエラーが見つかった箇所の行番号が表示される。  
 ![実行停止](../images/S3_ScriptError.png)  
->注意：エラーの行番号はあくまで目安の位置となる。異常個所を探す際には前後の行も含めて確認する。
+>注意：エラーの行番号はあくまで目安の位置となる。エラー個所を探す際には前後の行も含めて確認する。
 
-#### マイコン側 REPLから実行
+#### 6.2.2 マイコン側 REPLから実行
 実行したいスクリプトファイルが Shrike-lite 上にある場合は REPL からの命令でスクリプトを実行出来る。  
-1. REPL から実行したいスクリプトを以下の様に入力すると実行される。(対象ファイルが”test1.py”の場合)  
+1. REPL から実行したいスクリプトを以下のように入力すると実行される。(対象ファイルが”test1.py”の場合)  
     ```python
     import test1
     ```  
     ![REPL実行](../images/S3_ScriptRunREPL.png)  
     >注意：ファイル拡張子(.py)は付けない。
 1. 停止する場合は **Ctrl キー + C キー**を押下する。  
-#### FPGA側 シミュレーション実行
+#### 6.2.3 FPGA側 シミュレーション実行
 1. Verilog コード(画像では main.v )とテストベンチコード(画像では chip_tb.vt )を作成し、Go Configure Software Hub の ForgeFPGA Workshop からツールバーの Simulation → **Run RTL Simulation** 押下する。  
 ![シミュレーション実行](../images/S3_FPGASimRun.png)  
 1. テストベンチの選択画面が出るので実行したいテストベンチを選択し **Simulate** を押下する。  
@@ -125,21 +126,21 @@ Go Configure Software Hub を用いてのテストベンチによるシミュレ
 
 
 ### 6.3 ブレークポイント・ステップ実行
-#### マイコン側
-前述の通り、 Shrike-lite ではブレークポイントの貼り付けやステップ実行を行うことは出来ない。  
-コードの特定の位置で停止し値の確認を行いたい場合は Python の print()/input() の関数を用いて疑似的に行う。  
+#### 6.3.1 マイコン側
+前述の通り、 Shrike-lite ではブレークポイントの設定やステップ実行を行うことは出来ない。  
+コードの特定の位置で処理を一時停止し、変数の値などを確認したい場合は、Python の print() 関数と input() 関数を使用して疑似的に確認することができる。  
 1. スクリプトのコードの中で停止したい箇所に print() → input() の順に処理を追加する。 print() の引数には表示したいコメントや変数を入れる。  
 ![疑似ブレーク埋め込み](../images/S3_PrintInput1.png)  
 
-1. スクリプトを実行し処理を追加した箇所に来るとプログラムはprint()での表示を行いinput()の入力待ちの状態となる。処理を続行させる場合はシェル画面で **Enterキー** を押下する。  
+1. スクリプトを実行し処理を追加した箇所に来るとプログラムは print() での表示を行い input() の入力待ちの状態となる。処理を続行させる場合はシェル画面で **Enterキー** を押下する。  
 ![疑似ブレーク確認](../images/S3_PrintInput2.png)  
 
-#### FPGA側
+#### 6.3.2 FPGA側
 FPGA 側でも Go Configure Software Hub でブレークポイントの貼り付けやステップ実行を行うことはできない。  
 GTKWave で出力される波形からコードの行単位ではなく時間経過で信号や値の変化を追っていく。  
 
 ### 6.4 変数・メモリ・レジスタの確認
-#### マイコン側
+#### 6.4.1 マイコン側
 Python コード内で使用する変数やポートの確認方法について説明する。  
 - スクリプトの実行が終了した後(または Ctrl キー + C キーを押下で中断した後)、 REPL から変数名を入力するとスクリプト終了時点での値が表示される。  
 ![値の確認](../images/S3_CheckNum.png)  
@@ -164,7 +165,7 @@ Python コード内で使用する変数やポートの確認方法について�
 ![表示一覧](../images/S3_Menu_hyoji_1ran.png)  
 1. 右側に現在使われている変数の一覧が表示される。  
 ![変数表示](../images/S3_hyoji_hensu.png)  
-#### FPGA側
+#### 6.4.2 FPGA側
 FPGA 内で使用される変数や PIN の状態を調べる場合、シミュレーション実行結果の波形から指定した Maker (画像内のピンクの縦線)の位置での各状態を Signals から確認できる。  
 ![変数表示](../images/S3_GTKW2.png)  
 ![変数表示](../images/S3_GTKW3.png)  
@@ -188,36 +189,14 @@ Shrike-lite ではマイコン側の GPIO14,15 と FPGA 側の GPIO18,17 は信�
 本章では題材に沿ってマイコンと FPGA 間の連携について記載する。  
 
 ### 11.1 題材8:マイコンからFPGAを制御  
-マイコン側のボタンを押す毎に FPGA 側の LED の点滅速度が変化するプログラムを作成する。  
-なお、 Shrike-lite 基板上にある LED を使用するため、配線は不要とする。  
-それぞれが行う動作と使用する Pin は以下となる。  
-
-#### マイコン側
-1. ボタンの入力状態を確認する  
-1. チャタリング制御を行い入力状態を確定させる  
-1. 確定した信号を FPGA 側に出力する  
-
-使用Pin  
-- GPIO6　 In　ボタン入力  
-- GPIO15  Out FPGAへの出力信号  
-
-
-#### FPGA側
-1. 0.5 秒周期で LED を点滅させる  
-1. マイコンからの入力信号の立ち上がり (0→1) を検知する  
-1. 立ち上がりを検知するごとに速度の段階を1段ずつ上げていく(初期値 0 、 0~6 の 7 段階)  
-1. 速度の段階が6を超えた場合は0に戻る  
-1. 段階が上がる毎にLEDの点滅周期を1/2にする(点滅速度を速くする： 1 倍, 2 倍, 4 倍, 8 倍, 16 倍, 32 倍, 64 倍)  
-
-使用Pin  
-- GPIO17  IN  マイコンからの入力信号  
-- GPIO6   Out LEDへの出力  
-
-実施手順は以下となる。  
+本節では、マイコン側のボタンを押すごとに、FPGA 側の LED の点滅速度が変化するプログラムを作成する。  
+なお、FPGA 側の LED は Shrike-lite 基板上にあるものを使用するため、LED 用の追加配線は不要とする。  
+1. タクトスイッチとマイコンを接続するため、次の図のように配線する。  
+    ![タクトスイッチ配線図](../images/S1_ButtonLine.png)  
 1. Shrike-lite を PC に USB 接続する。  
 1. Thonny を起動する。  
-1. 3.1 新規プロジェクトの作成を参照し、ファイル名を main.py として新規作成する。  
-1. 一覧から main.py を探す。
+1. ファイル名を **main.py** として  新規作成する。
+   作成方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)「新規ファイルの作成と PC への保存」を参照する。  
 1. 作成した main.py に、次に記載するプログラムを記述する。  
     ```python 
     import shrike
@@ -251,45 +230,48 @@ Shrike-lite ではマイコン側の GPIO14,15 と FPGA 側の GPIO18,17 は信�
                     time.sleep_ms(10)
     ```  
 1. 作成した main.py を Shrike-lite のボード上に保存する。 
-   保存方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)を参照する。　　
-1. 次に記載するプログラムを Verilog の main.v に記述する。  
+   保存方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「ボードへのファイル転送」を参照する。　　
+1. Go Configure Software Hub を起動する。
+1. ファイル名を **main.v** として新規作成する。
+   作成方法は[]()を参照する。 
+1. 作成した main.py に、次に記載するプログラムを記述する。  
     ```verilog
     (* top *) module main #(
-        parameter MAX_COUNT = 50_000_000 //点滅速度基準値
+        parameter MAX_COUNT = 50_000_000 // 点滅速度基準値
       )(
-        (* iopad_external_pin, clkbuf_inhibit *) input clk, //OSC_CLK
-        (* iopad_external_pin *) input btn,                 //GPIO17_IN
-        (* iopad_external_pin *) output btn_en,             //GPIO17_OE
-        (* iopad_external_pin *) output LED,                //GPIO16_OUT
-        (* iopad_external_pin *) output LED_en,             //GPIO16_OE
-        (* iopad_external_pin *) output clk_en              //OCS_EN
+        (* iopad_external_pin, clkbuf_inhibit *) input clk, // OSC_CLK
+        (* iopad_external_pin *) input btn,                 // GPIO17_IN
+        (* iopad_external_pin *) output btn_en,             // GPIO17_OE
+        (* iopad_external_pin *) output LED,                // GPIO16_OUT
+        (* iopad_external_pin *) output LED_en,             // GPIO16_OE
+        (* iopad_external_pin *) output clk_en              // OCS_EN
         );
 
-        reg [31:0] counter = 32'd0; //タイマ累積カウンタ
-        reg LED_status = 1'b0;      //LEDの点灯状態
-        reg lastbtn= 1'b0;          //マイコンからの前回の入力信号
-        reg [7:0]spd = 8'd0;        //点滅速度 0~6段階
+        reg [31:0] counter = 32'd0; // タイマ累積カウンタ
+        reg LED_status = 1'b0;      // LED の点灯状態
+        reg lastbtn= 1'b0;          // マイコンからの前回の入力信号
+        reg [7:0]spd = 8'd0;        // 点滅速度 0~6 段階
 
-        assign LED_en = 1'b1;       //出力設定
-        assign clk_en = 1'b1;       //クロック許可
-        assign btn_en = 1'b0;       //入力設定
+        assign LED_en = 1'b1;       // 出力設定
+        assign clk_en = 1'b1;       // クロック許可
+        assign btn_en = 1'b0;       // 入力設定
         
         always @ (posedge clk) begin
-          if((btn == 1'b1)&&(lastbtn == 1'b0)) begin //入力信号立ち上がり
-            spd = spd + 8'd1;       //速度UP
-            if(spd > 8'd6) begin    //6段階目以上であれば0に戻す
+          if((btn == 1'b1)&&(lastbtn == 1'b0)) begin // 入力信号立ち上がり
+            spd = spd + 8'd1;       // 速度 UP
+            if(spd > 8'd6) begin    // 6 段階目以上であれば0に戻す
               spd = 8'd0;
             end
-            lastbtn = btn;          //前回の入力信号を更新
+            lastbtn = btn;          // 前回の入力信号を更新
           end
-          else if(btn == 1'b0) begin  //入力信号がOFF
-            lastbtn = btn;          //前回の入力信号を更新
+          else if(btn == 1'b0) begin  // 入力信号が OFF
+            lastbtn = btn;          // 前回の入力信号を更新
           end
-          counter <= counter + 1'b1; //累積カウンタを更新
+          counter <= counter + 1'b1; // 累積カウンタを更新
 
-          if (counter > (50_000_000 >> spd)) begin //累積カウンタが点滅速度の基準値を超えている
-            LED_status <= !LED_status;  //LED点灯状態を反転
-            counter <= 32'b0;       //累積カウンタをクリア
+          if (counter > (50_000_000 >> spd)) begin // 累積カウンタが点滅速度の基準値を超えている
+            LED_status <= !LED_status;  // LED 点灯状態を反転
+            counter <= 32'b0;       // 累積カウンタをクリア
           end
         end
 
@@ -297,10 +279,11 @@ Shrike-lite ではマイコン側の GPIO14,15 と FPGA 側の GPIO18,17 は信�
 
       endmodule 
     ```  
-1. I/O Planner には以下の様に設定する。  
-![変数表示](../images/S3_IOPanel.png)   
+1. I/O Planner には以下のように設定する。  
+   ![変数表示](../images/S3_IOPanel.png)   
 1. 記述したコードでの bin ファイルを作成する。  
-1. 作成した bin ファイルは Shrike-lite 上へ移動し、 REPL から[shrike.flash("***.bin")]で FPGA へ書き込む。  
+1. 作成した bin ファイルは Shrike-lite 上へ移動する。  
+1. REPL に [shrike.flash("***.bin")] で FPGA へ書き込む。  
 1. マイコンのスクリプトを実行する。  
 <!--
   記述ルール(書きぶりを全章でそろえる)
