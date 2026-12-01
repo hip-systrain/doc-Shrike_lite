@@ -73,15 +73,15 @@
     from machine import Pin
     import time
 
-    # GPIO4を出力モードに設定
+    # GPIO4 を出力モードに設定
     led = Pin(4, Pin.OUT)
 
-    # LEDを点滅させる
+    # LEDの点滅を繰り返す
     while True:
-        led.value(1)       # LED点灯
-        time.sleep(0.5)    # 0.5秒待機
-        led.value(0)       # LED消灯
-        time.sleep(0.5)    # 0.5秒待機
+        led.value(1)       # GPIO を HIGH にして LED 点灯
+        time.sleep(0.5)    # 0.5 秒待機
+        led.value(0)       # GPIO を LOW にして LED 消灯
+        time.sleep(0.5)    # 0.5 秒待機
     ```
 1. 作成した main.py を Shrike-lite のボード上に保存する。  
    保存方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「ボードへのファイル転送」を参照する。  
@@ -98,27 +98,29 @@
 1. Thonny を起動する。  
 1. ファイル名を **main.py** として新規作成する。  
    作成方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「新規ファイルの作成と PC への保存」を参照する。  
-1. 作成したmain.pyに、次に記載するプログラムを記述する。
+1. 作成した main.py に、次に記載するプログラムを記述する。
     ```python
     from machine import Pin
     import time
 
-    # GPIO6を入力、内部プルアップに設定
+    # GPIO6 を入力、内部プルアップに設定
     button = Pin(6, Pin.IN, Pin.PULL_UP)
 
-    # GPIO4を出力に設定
+    # GPIO4 を出力モードに設定
     led = Pin(4, Pin.OUT)
 
     while True:
+        # ボタンの現在の状態を取得
         current = button.value()
 
-        # ボタンを押している間は点灯
+        # ボタンが押されている場合は LED を点灯
         if current == 0:
             led.value(1)
+        # ボタンが押されていない場合は LED を消灯
         else:
             led.value(0)
 
-        # チャタリングによる誤検出を抑えるため50ms待機
+        # チャタリングによる誤検出を抑えるため 50ms 待機
         time.sleep(0.05)
     ```
 1. 作成した main.py を Shrike-lite のボード上に保存する。  
@@ -129,7 +131,7 @@
     >注意：プログラムを停止する場合は、 Thonny 下部のシェルをクリックし、Ctrlキー + C キーを押下する。  
 
 ### 4.3 題材3:UART出力
-本節では、タクトスイッチの押下回数をカウントし、MicroPython の print() を使用して Thonny のシェルに表示するプログラムを作成する。  
+本節では、タクトスイッチの押下回数をカウントし、 MicroPython の print() を使用して Thonny のシェルに表示するプログラムを作成する。  
 1. タクトスイッチとマイコンを接続するため、次の図のように配線する。  
 ![タクトスイッチ配線図](../images/S1_ButtonLine.png)  
 1. Shrike-lite を PC に USB 接続する。  
@@ -141,24 +143,26 @@
     from machine import Pin
     import time
 
-    # GPIO6を入力、内部プルアップに設定
+    # GPIO6 を入力、内部プルアップに設定
     button = Pin(6, Pin.IN, Pin.PULL_UP)
+    # ボタンの押下回数を初期化
     count = 0
+    # 前回のボタンの状態を初期化（最初は未押下）
     before = 1
 
     while True:
         # 現在のボタンの状態を取得
         current = button.value()
 
-        # ボタンが押された瞬間を検出
+        # 前回は未押下、今回は押下状態の場合に処理する
         if before == 1 and current == 0:
             count += 1
             print("押下回数:", count)
 
-        # チャタリングによる誤検出を抑えるため50ms待機
+        # チャタリングによる誤検出を抑えるため 50ms 待機
         time.sleep(0.05)
         
-        # 現在のボタンの状態を次回の判定用に保存
+        # 今回の状態を次回の判定用に保存
         before = current
     ```
 1. 作成した main.py を Shrike-lite のボード上に保存する。  
@@ -169,7 +173,7 @@
     >注意：プログラムを停止する場合は、 Thonny 下部のシェルをクリックし、Ctrl キー + C キーを押下する。  
 
 ### 4.4 題材4:タイマ割込み
-本節では、MicroPython のタイマ割込み機能を使用して、 1 秒間隔で LED の点灯と消灯を切り替えるプログラムを作成する。  
+本節では、 MicroPython のタイマ割込み機能を使用して、 1 秒間隔で LED の点灯と消灯を切り替えるプログラムを作成する。  
 Shrike-lite 基板上にある LED を使用するため、配線は不要。  
 1. Shrike-lite を PC に USB 接続する。  
 1. Thonny を起動する。  
@@ -179,26 +183,27 @@ Shrike-lite 基板上にある LED を使用するため、配線は不要。
     ```python
     from machine import Pin, Timer
 
-    # GPIO4を出力に設定
+    # GPIO4 を出力モードに設定
     led = Pin(4, Pin.OUT)
 
     # タイマ割り込み時に実行する関数
     def timer_callback(timer):
-        led.toggle()
+        led.toggle() # LED の点灯・消灯を切り替える
 
     # タイマを作成
     tim = Timer()
 
     # 1 秒間隔で割り込みを発生させる
-    tim.init(period=1000, mode=Timer.PERIODIC,
-            callback=timer_callback)
+    tim.init(period=1000,               # 割り込み間隔を1000msに設定
+            mode=Timer.PERIODIC,        # 周期的に割り込みを発生させる
+            callback=timer_callback)    # 割り込み時に実行する関数を指定
     ```
 1. 作成した main.py を Shrike-lite のボード上に保存する。  
    保存方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「ボードへのファイル転送」を参照する。  
 1. Thonny 下部のシェルで Ctrl キー + D キーを押下し、ボードの再起動をする。  
     >確認：プログラムを実行し、 Shrike-lite 基板上の LED が 1 秒間隔で点灯・消灯を繰り返すことを確認する。  
     ![LED箇所画像](../images/S1_LED.png)
-    >注意：本プログラムは、タイマ割込みによってLEDの点滅を制御するため、プログラムの実行終了後もタイマ割込みが継続する。そのため、通常のプログラムのようにCtrl キー + C キーで停止することはできない。  
+    >注意：本プログラムは、タイマ割込みによって LED の点滅を制御するため、プログラムの実行終了後もタイマ割込みが継続する。そのため、通常のプログラムのように Ctrl キー + C キーで停止することはできない。  
 
 ## 5. コーディング・ビルド・書込み(FreeRTOS)
 
