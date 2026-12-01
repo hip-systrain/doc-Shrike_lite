@@ -140,25 +140,56 @@
 　**回路全体のタイミングを揃えるための周期的な信号。** 一般的には「0」と「1」を繰り返す矩形波として表現される。<br>
 　Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている。先述のタイミングチャートでは、フリップフロップはクロックの立ち上がりでのみ動作し、クロックが立ち下がる間は入力値が変わっても出力値は変わらない。そのため、このクロックにより FPGA 内の回路を一定のタイミングで動作させることができる。
 
-### 9.2 Go Configure Software Hubの入手とインストール
-　Go Configure Software Hub は、FPGA に搭載する回路データを開発・構成・シミュレーションするための GUI 開発環境である。本章では、本ソフトウェアの提供元である Renesas（ルネサス エレクトロニクス株式会社）公式サイトへのアカウント登録手順と、本ソフトウェアの入手およびインストール手順について記載する。<br><br>
+### 9.2 Go Configure Software Hubのインストール
+　Go Configure Software Hub は、FPGA に搭載する回路データを開発・構成・シミュレーションするための GUI 開発環境である。本章では、本ソフトウェアの提供元である Renesas（ルネサス エレクトロニクス株式会社）公式サイトへのアカウント登録手順と、本ソフトウェアのインストール手順について記載する。<br>
 - Renesas アカウント登録手順
-  1.  [Renesas 公式サイト](https://www.renesas.com/ja)の画面右上「ログイン」を押下<br>![Renesas01](../images/S2_renesas_01.PNG)<br>
-  2.  画面右側にある「今すぐご登録ください。」を押下<br>![Renesas02](../images/S2_renesas_02.PNG)<br>
-  3.  言語やアカウント情報の入力<br>※各種入力項目については以下の箇条書きに従うこと<br>
-      *言語　：日本語
-      *メールアドレス　：（Gmail のアドレス）
-      *パスワード　：（任意）
-      *会社名　：株式会社ヒップ
-      *職種　：該当なし
-      *Distributor Preference　：その他
-      *国 / 地域　：日本
-      *郵便番号　：2200003
-      *都道府県　：神奈川県
-      *市区　：横浜市西区楠町8-8
-  4. 
+  1.  [Renesas 公式サイト](https://www.renesas.com/ja)の画面右上「ログイン」を押下<br>![Renesas01](../images/S2_renesas_01.PNG)<br><br>
+  2.  画面右側にある「今すぐご登録ください。」を押下<br>![Renesas02](../images/S2_renesas_02.PNG)<br><br>
+  3.  アカウント情報の入力<br>![Renesas03](../images/S2_renesas_03.png)<br>各種入力項目については以下の通り設定すること<br>
+      * 言語：日本語
+      * メールアドレス：（Gmail のアドレス）
+      * パスワード：（任意）
+      * 会社名：株式会社ヒップ
+      * 職種：該当なし
+      * Distributor Preference：その他
+      * 国 / 地域：日本
+      * 郵便番号：2200003
+      * 都道府県：神奈川県
+      * 市区：横浜市西区
+      <br>
+      > 確認：アカウント情報を登録すると以下の画面が表示される。<br>![Renesas03確認](../images/S2_renesas_03_確認.png)<br>
+  4.  Gmail に「ルネサス」からメールが届く<br>メール内のリンクをクリックすると Renesas のログイン画面が表示される<br>![Renesas04](../images/S2_renesas_04.png)<br><br>
+  5.  メールアドレスとパスワードを入力し「ログイン」を押下<br>![Renesas05](../images/S2_renesas_05.PNG)<br>
+      > 確認：ログイン後の画面右上に "MyRenesas" が表示される。<br>"MyRenesas" を押下して自分の名前が表示されれば完了。<br>![Renesas06](../images/S2_renesas_final.PNG)
+- Go Configure Software Hub のインストール手順<br>
+  　Renesas 公式サイトから本ソフトウェアのインストールを行う。ただしインストール時にアカウント情報の追加記入を求められるので、本章では事前にアカウント情報を追加記入してから本ソフトウェアをインストールするまでの手順を記載する。<br>
+  1.  Renesas 公式サイトでログインした後に画面右上の "MyRenesas"->"MyRenesas" を選択
+  2.  「プロフィールを修正」を押下<br>![GCSH02](../images/S2_GCSH_02.PNG)<br><br>
+  3.  下記の通りにプロフィールを追加して「保存」を押下<br>
+      * 電話番号：0453281000
+      * 住所：楠町8-8
+      <br>
+  4.  [Renesas 公式の Go Configure Software Hub のダウンロード用ページ](https://www.renesas.com/ja/software-tool/go-configure-software-hub)を開いて Windows 版のパッケージをダウンロード<br>![GCSH04](../images/S2_GCSH_04.PNG)<br><br>
+  5.  ダウンロードした zip ファイルを展開
+      > 注意：展開時に以下のセキュリティ関連の通知が表示される可能性があるが、展開は正常に完了する。<br>![GCSH05](../images/S2_GCSH_05.png)
+  6.  展開したフォルダ内にあるインストーラーパッケージ "gpd_64" を起動
+  7.  "Next"<br>![GCSH07](../images/S2_GCSH_07.png)<br><br>
+  8.  "I accept the terms in the License Agreement" にチェックを付けて"Next"<br>![GCSH08](../images/S2_GCSH_08.png)<br><br>
+  9.  "Install for the current user only(...)" を選択し "Next"<br>![GCSH09](../images/S2_GCSH_09.png)<br><br>
+  10. "Next"（本ソフトウェアのインストール先のフォルダは編集しなくてもよい）<br>![GCSH10](../images/S2_GCSH_10.PNG)<br><br>
+  11. "Install" を押下してインストールを開始<br>![GSCH11](../images/S2_GCSH_11.png)<br>正常にインストール終了した後は "Finish" を押下<br>![GSCH12](../images/S2_GCSH_11_Finish.png)<br>
+  > 確認：デスクトップに Go Configure Software Hub のアイコンが追加される<br>![GCSHアイコン](../images/S2_icon_GCSH.png)<br>アプリを起動すると以下の画面が表示されれば完了<br>![GCSHデスクトップ](../images/S2_GCSH_Final.png)<br>
 
 ### 9.3 SLG47910のプロジェクトの作り方
+　本章では、Go Configure Software Hub 内で FPGA 用の回路データの開発環境を作成する手順について説明する。SLG47910は、Renesas が開発・提供する ForgeFPGA シリーズに属する FPGA の１つであり、ユーザーが設計したデジタル回路をハードウェアとして実装・動作させることができる。<br>
+
+  1.  Go Configure Software Hub を起動
+  2.  画面左側の "Products" を押下<br>![SLG02](../images/S2_SLG_02.PNG)<br><br>
+  3.  画面右上のメニュー "All families" から "ForgeFPGA" を選択<br>![SLG03_1](../images/S2_SLG_03_1.PNG)<br>一覧にある "SLG47910V(Rev BB)" を押下<br>![SLG03_2](../images/S2_SLG_03_2.PNG)<br><br>
+  4.  "Start new design" を押下<br>![SLG04](../images/S2_SLG_04.PNG)<br><br>
+  5.  任意のプロジェクト名（Name）と保存場所（Location）を設定し "Create" を押下<br>![SLG05](../images/S2_SLG_05.png)<br><br>
+  6.  電源設定（VDDC、VDDIO、温度）を入力して開始<br>※各項目の「▲」を１回ずつ押して「OK」<br>![SLG06](../images/S2_SLG_06.png)<br><br>
+  > 確認：以下の GUI 開発画面(ForgeFPGA Workshop)が表示されれば、回路データの開発環境は作成完了となる。<br>![SLG_final](../images/S2_SLG_final.png)<br>この環境にて Verilog のコードから回路データを生成する方法については第10章で説明する。
 
 ### 9.4 ピン割り当て
 　Shrike-lite ではマイコンと FPGA が互いに信号をやり取りできるようにするため、特定のピンが基板上の配線を介して接続されている。ただし、マイコンと FPGA の GPIO 番号は別々の番号体系である。以下の表に、接続しているピンの組合せと主な役割を記載する。<br>
@@ -171,8 +202,7 @@
 | GPIO15 | GPIO17 | 汎用信号の送受信 |
 | GPIO14 | GPIO18 | 汎用信号の送受信 |
 
-<br>
-　Shrike-lite におけるピン割り当ての詳細については [Shrike-lite 公式の回路図](https://github.com/vicharak-in/shrike/blob/main/hardware/shrike-lite/kicad/v1_r0.5/Shrike-lite_Schematics.pdf)に記載している。
+　Shrike-lite におけるピン割り当ての詳細については [Shrike-lite 公式の回路図](https://github.com/vicharak-in/shrike/blob/main/hardware/shrike-lite/kicad/v1_r0.5/Shrike-lite_Schematics.pdf)に記載している。<br>
 
 ## 10. FPGAの設計とシミュレーション
 
