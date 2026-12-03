@@ -95,6 +95,7 @@
 
 ### 9.1 FPGAの基礎
 本節では、FPGA の基本的な仕組みや内部構造、Shrike-lite に搭載されている FPGA の仕様について説明する。
+また、後述する回路設計やシミュレーションの手順を理解するために必要なLUT、フリップフロップ、クロックなどの基本的な構成要素について説明する。
 #### 9.1.1 概要
 FPGA (Field Programmable Gate Array) はユーザーが目的に応じて内部の論理回路を自由に設計・変更できる半導体デバイスである。一般的なCPUやマイコンは製造時点で内部の回路構成や機能が決まっている。しかし FPGA はユーザーが設計した論理回路を書きこむことで、用途に合わせた専用のハードウェアを構成できる。  
 
@@ -106,8 +107,8 @@ FPGA の主な特徴を次に示す。
 - Verilog や VHDL などのハードウェア記述言語を用いて開発する
 
 #### 9.1.3 内部構造  
-FPGA の内部には、論理回路を構成するための「ロジックブロック」や、それらを接続する配線などが配置されている。  
-下図は FPGA の基本的な内部構造を簡略化したものであり、センサーやスイッチなどの外部入力を受けてから制御信号や LED として外部出力するまでの流れを付け加えている。  
+FPGAの内部には、論理回路を構成するためのロジックブロックや、それらを接続する配線、外部との信号のやり取りを行う入出力ブロックなどが配置されている。  
+下図はFPGAの基本的な内部構造を簡略化したものである。外部から入力された信号をロジックブロックで処理し、その結果を出力するまでの流れを示している。  
 ![FPGA内部構造](../images/S2_FPGA内部構造.png)  
 - 配線  
 ロジックブロックやその他の回路を接続して必要な信号をやり取りできるようにする。FPGA 内部の配線を変更することで、目的に応じた回路を構成できる。  
@@ -144,9 +145,10 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
 フリップフロップはクロックの立ち上がりエッジでのみ動作し、そのタイミングで入力値を取り込んで出力に反映する。一方、立ち上がりエッジ以外のタイミングでは、入力値が変化しても出力値は変化しない。  
 このように、クロックを基準とすることで、FPGA内部の回路を一定のタイミングに合わせて動作させることができる。  
 
-### 9.2 Go Configure Software Hubのインストール
-本節では、Go Configure Software Hub は、FPGA に搭載する回路データを開発・構成・シミュレーションするための GUI 開発環境である。本章では、本ソフトウェアの提供元である Renesas（ルネサス エレクトロニクス株式会社）公式サイトへのアカウント登録手順と、本ソフトウェアのインストール手順について記載する。  
+### 9.2 Go Configure Software Hub のインストール
+本節では、Shrike-lite に搭載されているFPGAの回路データの作成やシミュレーションに使用する、Go Configure Software Hub のインストール手順について説明する。なお、ソフトウェアのダウンロードには Renesas アカウントが必要となるため、アカウントの登録手順についても記載する。  
 #### 9.2.1 Renesas アカウント登録手順
+本項では、Go Configure Software Hub のダウンロードに必要となる Renesas アカウントの登録手順について説明する。
 1. 下記リンクより、Renesas 公式サイトにアクセスする。  
 [Renesas 公式サイト](https://www.renesas.com/ja)  
 1. 画面右上「ログイン」を押下する。  
@@ -187,8 +189,9 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
 ![RenesasAccount](../images/S2_renesasAccount.png)  
     > 確認：アカウント情報を登録すると以下の画面が表示される。
     ![Renesas03確認](../images/S2_renesas_03_確認.png)
-1.  Gmail に「ルネサス」からメールが届く。  
-メール内のリンクをクリックする。  
+1.  アカウント作成後、Gmail に**ルネサス**から届いたメールをクリックする。  
+![Gmail](../images/S2_renesasGmail.png)  
+1. メール内のリンクをクリックする。  
 ![Renesas04](../images/S2_renesas_04.png)  
 1. アカウント認証が開かれ、登録時に入力した**メールアドレス**を入力する。
 ![RenesasLoginMailAddress](../images/S2_renesasLoginMailAddress.png)  
@@ -196,13 +199,11 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
 ![RenesasLoginPass](../images/S2_renesasLoginPass.png)  
 1. ログインをクリックする。    
 ![Renesas05](../images/S2_renesas_05.PNG)  
-    > 確認：ログイン後の画面右上に "MyRenesas" が表示され、"MyRenesas" を押下して自分の名前が表示されれば完了。
+    > 確認：ログイン後の画面右上の "MyRenesas" をクリックして自分の氏名が表示されれば完了。
     ![Renesas06](../images/S2_renesas_final.PNG)  
 
-#### 9.2.2 Go Configure Software Hub のインストール手順<br>
-　Renesas 公式サイトから Go Configure Software Hub のインストールを行う。  
-    * 電話番号：0453281000
-    * 住所：楠町8-8
+#### 9.2.2 Go Configure Software Hub のインストール手順  
+本項では、Renesas 公式サイトから Go Configure Software Hub のインストーラーをダウンロードし、PC にインストールする手順について説明する。  
 1. 下記リンクから Renesas 公式の Go Configure Software Hub のダウンロード用ページを開く。  
 [Renesas 公式 Go Configure Software Hub ダウンロードページ](https://www.renesas.com/ja/software-tool/go-configure-software-hub)  
 1. ダウンロードから　Go Configure Software Hub v6.56.002 for Windows (64-bit) をクリックする。  
@@ -241,7 +242,7 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
     ![GCSHデスクトップ](../images/S2_GCSH_Final.png)  
 
 ### 9.3 SLG47910のプロジェクトの作り方
-　本章では、Go Configure Software Hub 内で FPGA 用の回路データの開発環境を作成する手順について説明する。SLG47910は、Renesas が開発・提供する ForgeFPGA シリーズに属する FPGA の１つであり、ユーザーが設計したデジタル回路をハードウェアとして実装・動作させることができる。<br>
+本節では、Go Configure Software Hub 内で FPGA 用の回路データの開発環境を作成する手順について説明する。SLG47910は、Renesas が開発・提供する ForgeFPGA シリーズに属する FPGA の１つであり、ユーザーが設計したデジタル回路をハードウェアとして実装・動作させることができる。  
 
 1. Go Configure Software Hub を起動する。  
 1. 画面左側の **Products** をクリックする。
@@ -260,16 +261,13 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
 ![location](../images/S2_SLGLocation.png)  
 1. Create を押下する。  
 ![crete](../images/S2_SLGCreate.png)  
-1. Project Setting が開かれるが、   
-![SLG06](../images/S2_SLG_06.png)  
->注意：Specs は FPGA の動作条件、Information はプロジェクト情報、BootConfig は FPGA の起動設定に関する項目である。  
-    シミュレーションや実機への書き込みを行う際に必要な設定がある場合は、別途設定する。  
+1. Project Setting が開かれたら、設定を変更せずに OK をクリックする。  
+![ProjectSetting](../images/S2_ProjectSetting.png)  
 >確認：以下の GUI 開発画面(ForgeFPGA Workshop)が表示されれば、回路データの開発環境は作成完了となる。  
 ![SLG_final](../images/S2_SLG_final.png)  
-この環境にて Verilog のコードから回路データを生成する方法については第10章で説明する。  
 
 ### 9.4 ピン割り当て
-Shrike-lite ではマイコンと FPGA が互いに信号をやり取りできるようにするため、特定のピンが基板上の配線を介して接続されている。ただし、マイコンと FPGA の GPIO 番号は別々の番号体系である。以下の表に、接続しているピンの組合せと主な役割を記載する。<br>
+Shrike-lite ではマイコンと FPGA が互いに信号をやり取りできるようにするため、特定のピンが基板上の配線を介して接続されている。ただし、マイコンと FPGA の GPIO 番号は別々の番号体系である。以下の表に、接続しているピンの組合せと主な役割を記載する。  
 | マイコン | FPGA | 主な役割 |
 |---|---|---|
 | GPIO2 | GPIO3 | SPIクロック |
@@ -278,8 +276,6 @@ Shrike-lite ではマイコンと FPGA が互いに信号をやり取りでき�
 | GPIO0 | GPIO6 | SPIデータ受信 |
 | GPIO15 | GPIO17 | 汎用信号の送受信 |
 | GPIO14 | GPIO18 | 汎用信号の送受信 |
-
-Shrike-lite におけるピン割り当ての詳細については [Shrike-lite 公式の回路図](https://github.com/vicharak-in/shrike/blob/main/hardware/shrike-lite/kicad/v1_r0.5/Shrike-lite_Schematics.pdf)に記載している。<br>
 
 ## 10. FPGAの設計とシミュレーション
 
