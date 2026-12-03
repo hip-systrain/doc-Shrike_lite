@@ -148,7 +148,7 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
 ### 9.2 Go Configure Software Hub のインストール
 本節では、Shrike-lite に搭載されているFPGAの回路データの作成やシミュレーションに使用する、Go Configure Software Hub のインストール手順について説明する。なお、ソフトウェアのダウンロードには Renesas アカウントが必要となるため、アカウントの登録手順についても記載する。  
 #### 9.2.1 Renesas アカウント登録手順
-本項では、Go Configure Software Hub のダウンロードに必要となる Renesas アカウントの登録手順について説明する。
+本項では、 Go Configure Software Hub のダウンロードに必要となる Renesas アカウントの登録手順について説明する。
 1. 下記リンクより、Renesas 公式サイトにアクセスする。  
 [Renesas 公式サイト](https://www.renesas.com/ja)  
 1. 画面右上「ログイン」を押下する。  
@@ -189,7 +189,7 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
 ![RenesasAccount](../images/S2_renesasAccount.png)  
     > 確認：アカウント情報を登録すると以下の画面が表示される。
     ![Renesas03確認](../images/S2_renesas_03_確認.png)
-1.  アカウント作成後、Gmail に**ルネサス**から届いたメールをクリックする。  
+1. アカウント作成後、Gmail に**ルネサス**から届いたメールをクリックする。  
 ![Gmail](../images/S2_renesasGmail.png)  
 1. メール内のリンクをクリックする。  
 ![Renesas04](../images/S2_renesas_04.png)  
@@ -206,7 +206,7 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
 本項では、Renesas 公式サイトから Go Configure Software Hub のインストーラーをダウンロードし、PC にインストールする手順について説明する。  
 1. 下記リンクから Renesas 公式の Go Configure Software Hub のダウンロード用ページを開く。  
 [Renesas 公式 Go Configure Software Hub ダウンロードページ](https://www.renesas.com/ja/software-tool/go-configure-software-hub)  
-1. ダウンロードから　Go Configure Software Hub v6.56.002 for Windows (64-bit) をクリックする。  
+1. ダウンロードから Go Configure Software Hub v6.56.002 for Windows (64-bit) をクリックする。  
 ![ConfigureDownload](../images/S2_ConfigureDownload.png)  
 1. クリックすると、プロフィールの入力が求められるため、電話番号の項目に **0453281000** を入力する。  
 ![PhoneNum](../images/S2_PhoneNum.png)  
@@ -216,11 +216,15 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
 ![Continue](../images/S2_Continue.png)  
     >確認：go-configure-sw-hub-v6.56.002-win64.zip がダウンロードされると成功。  
     ![Download](../images/S2_InstallerDownload.png)  
-1.  ダウンロードした zip ファイルを右クリックし、展開する。  
+1. ダウンロードした zip ファイルを右クリックする。  
 ![zipfileOpen](../images/S2_ZipOpen.png)  
-1.  展開したフォルダ内にあるインストーラーパッケージ "gpd_64.msi" をダブルクリックする。  
+1. 任意の展開先を選択する。  
+![FileLocate](../images/S2_FileLocate.png)  
+1. 展開をクリックする。  
+![FileOpen](../images/S2_FileOpen.png)  
+1. 展開したフォルダ内にあるインストーラーパッケージ "gpd_64.msi" をダブルクリックする。  
 ![gpd](../images/S2_gpd.png)  
-1.  Go Configure Software Hub が開かれ、 Next をクリックする。  
+1. Go Configure Software Hub が開かれ、 Next をクリックする。  
 ![GCSH07](../images/S2_GCSH_07.png)
 1. "I accept the terms in the License Agreement" をクリックする。  
 ![License](../images/S2_License.png)  
@@ -267,7 +271,8 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
 ![SLG_final](../images/S2_SLG_final.png)  
 
 ### 9.4 ピン割り当て
-Shrike-lite ではマイコンと FPGA が互いに信号をやり取りできるようにするため、特定のピンが基板上の配線を介して接続されている。ただし、マイコンと FPGA の GPIO 番号は別々の番号体系である。以下の表に、接続しているピンの組合せと主な役割を記載する。  
+本節では、 Shrike-lite ではマイコンと FPGA が互いに信号をやり取りできるようにするため、特定のピン (GPIO) が基板上の配線を介して接続されている。  
+接続されているピンは、マイコンと FPGA の GPIO 番号は異なるため、以下の表に、接続しているピンの組合せと主な役割を記載する。  
 | マイコン | FPGA | 主な役割 |
 |---|---|---|
 | GPIO2 | GPIO3 | SPIクロック |
