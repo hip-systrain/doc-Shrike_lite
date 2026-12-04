@@ -89,7 +89,7 @@
 Shrike-lite と PC を USB 接続し、 Thonny を用いたスクリプト実行や値確認を行う。   
 #### 6.1.2 FPGA側
 Go Configure Software Hub を使用し、テストベンチによるシミュレーションの実行結果を確認する。  
-なお、Go Configure Software Hub のインストール手順や詳しい使用方法については9章以降に記載する。  
+なお、Go Configure Software Hub のインストール手順や詳しい使用方法、テストベンチについては9章以降に記載する。  
 ### 6.2 デバッグの開始
 本節では、マイコン側と FPGA 側それぞれのデバッグの開始方法について説明する。  
 マイコン側では Thonny と Thonny の REPL から Python スクリプトを実行し、FPGA 側では Go Configure Software Hub を使用してシミュレーションを実行する。  
@@ -121,8 +121,9 @@ Thonny の REPL にコマンドを入力し、Shrike-lite 上に保存されて�
     >注意：ファイル拡張子(.py)は付けない。
 1. 停止する場合は **Ctrl キー + C キー**を押下する。  
 #### 6.2.3 FPGA側 シミュレーション実行
-Go Configure Software Hub の ForgeFPGA Workshop を使用して、Verilog コードとテストベンチによるシミュレーションを実行し、GTKWave で信号の波形を確認する方法について説明する。  
-1. Verilog コード(画像では main.v )とテストベンチコード(画像では chip_tb.vt )を作成し、Go Configure Software Hub の ForgeFPGA Workshop からツールバーの Simulation → **Run RTL Simulation** 押下する。  
+Go Configure Software Hub の ForgeFPGA Workshop を使用して、Verilog コードとテストベンチによるシミュレーションを実行し、GTKWave で信号の波形を確認する方法について説明する。<br>
+（この章の詳細な説明については、10.1章の「SLG47910 プロジェクト内での v ファイルを作成およびピン設定手順」と10.2章に記載している。）
+1. 回路データのコード(画像では main.v )とテストベンチコード(画像では chip_tb.vt )を作成し、Go Configure Software Hub の ForgeFPGA Workshop からツールバーの Simulation → **Run RTL Simulation** 押下する。  
 ![シミュレーション実行](../images/S3_FPGASimRun.png)  
 1. テストベンチの選択画面が出るので実行したいテストベンチを選択し **Simulate** を押下する。  
 ![テストベンチ選択](../images/S3_SelectTB.png)  
