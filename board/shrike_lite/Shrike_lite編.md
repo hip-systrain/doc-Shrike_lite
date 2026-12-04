@@ -182,7 +182,7 @@
   7.  画面左上の "Save All" を押下して保存する。
 
 ### 10.2 シミュレーション
-　前章にて作成した v ファイルのシミュレーションを行う。今回のシミュレーションのように、デジタル回路設計の動作検証のため、入力信号を与えて出力を監視し期待値と比較する仮想環境および仕組みを **テストベンチ** と呼ぶ。
+　前章にて作成した v ファイルのシミュレーションを行う。このシミュレーションでは、Verilog などの HDL で記述したデジタル回路を動作させた際に発生する入出力信号の変化を波形で確認するアプリケーション **"GTKWave"** を使用する。また今回のシミュレーションのように、デジタル回路設計の動作検証のため、入力信号を与えて出力を監視し期待値と比較する仮想環境および仕組みを **テストベンチ** と呼ぶ。
 
 - Go Configure Software Hub 上での v ファイルのシミュレーション手順<br>
   1.  GUI 開発画面（v ファイル記入できる方）の上部メニューから Options → Settings を選択する。<br>![simu01](../images/S2_simu_01.PNG)
@@ -191,10 +191,11 @@
   4.  その下に Icarus Verilog の実行パスを設定する。<br>例）Icarus Verilog のインストール先が "C:\iverilog" の場合<br>-> C:\iverilog\bin<br>![simu04](../images/S2_simu_04.PNG)
   5.  GTKWave においても "Use system environment" のチェックを外す。<br>![simu05](../images/S2_simu_05.PNG)
   6.  その下に GTKWave の実行パスを設定する。<br>例）Icarus Verilog のインストール先が "C:\iverilog" の場合<br>-> C:\iverilog\gtkwave\bin<br>![simu06](../images/S2_simu_06.PNG)
-  7.  新規テストベンチを作成するため、Sources 内のフォルダを右クリックして "New Custom Testbench" を選択する。（Sources 内のどのフォルダを右クリックしても、新規テストベンチは "Testbench" フォルダ下に配置される。）<br>![simu07](../images/S2_simu_07.PNG)
-  8.  新規テストベンチの名前を入力する。<br>![simu08](../images/S2_simu_08.png)
-  9.  "Create" を押下する。
-  10. v ファイルにコーディングする。<br>（例：FPGA 側の LED を短時間で点滅させる回路設計　blink_tv.v）<br>※実機の FPGA では１秒間隔で LED を点滅させるが、テストベンチでは短時間で LED の動作確認をするため点滅間隔を短縮する。
+  7.  "OK" を押下する。
+  8.  新規テストベンチを作成するため、Sources 内のフォルダを右クリックして "New Custom Testbench" を選択する。（Sources 内のどのフォルダを右クリックしても、新規テストベンチは "Testbench" フォルダ下に配置される。）<br>![simu07](../images/S2_simu_07.PNG)
+  9.  新規テストベンチの名前を入力する。<br>![simu08](../images/S2_simu_08.png)
+  10. "Create" を押下する。
+  11. v ファイルにコーディングする。<br>（例：FPGA 側の LED を短時間で点滅させる回路設計　blink_tv.v）<br>※実機の FPGA では１秒間隔で LED を点滅させるが、テストベンチでは短時間で LED の動作確認をするため点滅間隔を短縮する。
   ```
   // Custom testbench
 
@@ -264,6 +265,35 @@
 
 ### 10.3 回路データ（.bin）の作り方
 　前章で v ファイルのシミュレーションで正常に動作することを確認できたので、次は回路データを bin ファイル（ビットストリーム）として出力していく。
+
+  1.  GUI 開発画面（v ファイル記入できる方）の左下にある "Synthesize" を押下する。正常に終了すると✅マークが表示される。<br>![bin01](../images/S2_bin_1.PNG)
+  2.  その下の "Generate Bitstream" を押下する。正常に終了すると✅マークが表示される。<br>![bin02](../images/S2_bin_2.PNG)
+  3.  9.3章の手順8で指定した、プロジェクトの保存場所（Location）の以下のパスに FPGA_bitstream_MCU.bin が生成されていることを確認する。<br>
+      ```
+      ffpga/
+        └── build/
+             └── bitstream/
+                  └── FPGA_bitstream_MCU.bin
+      ```
+      例）Location = C:\Sample_Project の場合<br>"C:\Sample_Project\ffpga\build\bitstream\FPGA_bitstream_MCU.bin"<br>![bin03](../images/S2_bin_3.PNG)
+
+### 10.4 bin ファイルを Shrike-lite に保存し実行する
+  前章で出力した bin ファイルを、実際に Shrike-lite に保存して実行していく。
+
+  1.  Shrike-lite を PC に接続する。エクスプローラーに「USB ドライブ（D:）」が表示される。<br>![flash01](../images/S2_flash_1.png)
+  2.  FPGA_bitstream_MCU.bin を USB ドライブにコピーする。<br>![flash02](../images/S2_flash_2.png)
+  3.  Thonny を起動する。
+  4.  Thonny のシェルで以下のコマンドを実行する。<br>
+      ```
+      >>> import shrike                         
+      >>> shrike.flash("FPGA_bitstream_MCU.bin")
+      ```
+      > 確認：正常に実行されていればシェルに以下のメッセージが表示される。<br>![flash03](../images/S2_flash_3.png)<br>そして Shrike-lite の FPGA 側 LED が１秒間隔で点滅していれば成功。<br>![flash_final](../images/S2_flash_final.png)
+      
+      ※ FPGA の LED 点滅を停止する際は以下のコマンドを実行する。<br>
+      ```
+      >>> shrike.reset()
+      ```
 
 <!-- ボード独自の追加章がある場合は、ここから「## 9. 〜」として追加する -->
 
