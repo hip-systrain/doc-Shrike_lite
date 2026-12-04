@@ -90,209 +90,266 @@
 
 
 ## 10. FPGAの設計とシミュレーション
-　前章にて Go Configure Software Hub をインストールし、FPGA 用の回路データの開発環境を作成した。次はこの開発環境内で Verilog を用いて回路データを作成し、シミュレーションや bin ファイルの生成を行う。そして実際に Shrike-lite の FPGA に bin ファイルを搭載して動作させるまでの流れについて説明する。<br>
-　なお本章では、「**FPGA に内蔵された LED を1秒間隔で点滅させる回路の作成**」を目標に進めながら手順を説明する。<br>
+本章は Verilog を用いて回路データを作成し、シミュレーションや bin ファイルの生成を行う。  
+そして実際に Shrike-lite の FPGA に bin ファイルを搭載して動作させるまでの流れについて説明する。  
+なお本章では、「**FPGA に内蔵された LED を1秒間隔で点滅させる回路の作成**」を目標に進めながら手順を説明する。  
 
 ### 10.1 Verilog
-　まずは回路データを開発するために v ファイルをコーディング、コンパイル、シミュレーションする環境を Go Configure 内に作る必要がある。v ファイルとは主に Verilog HDL（Verilog 用のハードウェア記述言語）のソースコードを保存するファイル形式である。また Verilog 用のコンパイラ＆シミュレータである **Icarus Verilog** をインストールして、Go Configure 内でのコンパイルとシミュレーションを実現する。<br>
-　よって本章では、Verilog に関する以下の3点について説明する。<br>
-* Icarus Verilog のインストール手順
-* SLG47910 のプロジェクト内に v ファイルを作成する手順
-* v ファイル上のピン名と FPGA のピンを対応させる手順
+本節では、Icarus Verilog のインストール手順、 SLG47910 のプロジェクト内に v ファイルを作成する手順、v ファイル上のピン名と FPGA のピンを対応させる手順について記載する。
 
-　Icarus Verilog は Verilog コード用のコンパイラ＆シミュレータであり、Go Configure 上でのシミュレーション時に要する。<br>
-　v ファイルは主に Verilog HDL（Verilog 用のハードウェア記述言語）のソースコードを保存するファイル形式で、今回の FPGA の回路設計のために作成される。<br>
+Icarus Verilog は Verilog コード用のコンパイラ＆シミュレータであり、Go Configure 上でのシミュレーション時に要する。  
+v ファイルは主に Verilog HDL（Verilog 用のハードウェア記述言語）のソースコードを保存するファイル形式で、今回の FPGA の回路設計のために作成される。  
 
-- Icarus Verilog のインストール手順
-  1.  [Icarus Verilog の公式サイト](https://bleyer.org/icarus/)よりインストーラをダウンロードする。<br>![icarus01](../images/S2_verilog_01.png)<br>
-  > 注意：最新版をインストールしようとするとセキュリティ上の問題によりブロックされる可能性があるので、"iverilog-v12-20220611-x64_setup.exe" のインストールを推奨する。
-  2.  ダウンロードしたインストーラを起動する。
-  3.  利用規約 "License Agreement" が表示される。"I accept the agreement" を選択する。<br>![icarus03](../images/S2_verilog_03.png)
-  4.  "Next" を押下する。
-  5.  注意事項 "Information" が表示される。<br>
-    「Icarus Verilog はスペースを含むパスにインストールすると正しく動作しないので、次の画面ではスペースを含まないパスを選択して下さい」と記載されている。"Next" を押下する。<br>![icarus04](../images/S2_verilog_04.png)
-  6.  インストール先のパスを設定する。<br>![icarus05](../images/S2_verilog_05.png)<br>
-  > 注意：前述の通りスペースを含まないパスを選択する。また、パスに日本語が含まれていると正常動作しない可能性が高いので、日本語が含まれないパスにインストールする。<br>
-  7.  "Next" を押下する。
-  8.  "Full installation" を選択する。<br>![icarus06](../images/S2_verilog_06.png)
-  9.  "Next" を押下する。
-  10. "Next" を押下する。<br>![icarus07](../images/S2_verilog_07.png)
-  11. "Add executable folder(s) to the user PATH" にチェックを入れる。<br>![icarus08](../images/S2_verilog_08.png)
-  12. "Next" を押下する。
-  13.  "Install" を押下する。<br>![icarus09](../images/S2_verilog_09.png)
-  14.  インストール処理が終了すると、以下の画面が表示されるので "Finish" を押下して閉じる。<br>![icarus_10](../images/S2_verilog_10.png)<br>
-  > 確認：PowerShell を管理者権限で開いてコマンド `iverilog -v` を実行する。<br>このコマンドで Icarus Verilog のバージョンが表示されれば成功<br>![icarus_final](../images/S2_verilog_final.png)
+#### 10.1.1 Icarus Verilog のインストール手順
+本項では、回路データの開発に必要な v ファイルのコーディング、コンパイルおよびシミュレーションを Go Configure 上で行うため、Icarus Verilog のインストール手順を記載する。  
+なお、本手順で記載するツールは 2026/12/04 のバージョン v12-20220611 のものを記載する。
+Icarus Verilog は Verilog コード用のコンパイラ＆シミュレータであり、Go Configure 上でのシミュレーション時に要する。  
+1. 下記リンクより、Icarus Verilog の公式サイトにアクセスする。
+[Icarus Verilog の公式サイト](https://bleyer.org/icarus/)  
+1. **iverilog-v12-20220611-x64_setup.exe** をクリックしてダウンロードする。
+   ![icarus01](../images/S2_verilog_01.png)  
+    >注意：最新版をインストールしようとするとセキュリティ上の問題によりブロックされる可能性があるので、"iverilog-v12-20220611-x64_setup.exe" のインストールを推奨する。
+1. ダウンロードしたインストーラをダブルクリックする。  
+![VerilogInstaller](../images/S2_VerilogInstaller.png)  
+    >注意：インストーラーをダブルクリックすると、 Windows の 「ユーザーアカウント制御 (UAC) 」による警告が表示されるため、講師に報告し、ユーザー名とパスワードを入力する。  
+1. 利用規約 "License Agreement" が表示され、"I accept the agreement" を選択する。
+![icarus03](../images/S2_verilog_03.png)  
+1. Next をクリックする。  
+![icarusnext](../images/S2_VerilogLicenseNext.png)  
+1. Information が表示され、内容を読み、 Next をクリックする。  
+![icarus04](../images/S2_verilog_04.png)  
+1. Next をクリックする。  
+![icarusFilePass](../images/S2_VerilogFileNext.png)  
+1. Select Compornents が表示され、 Full installation を選択する。  
+![icarus06](../images/S2_verilog_06.png)  
+1. Next をクリックする。  
+![icarusCompornentsNext](../images/S2_verilogCompornentsNext.png)  
+1. Next をクリックする。  
+![icarus07](../images/S2_verilog_07.png)  
+1. Add executable folder(s) to the user PATH をクリックする。  
+![icarus08](../images/S2_verilog_08.png)  
+1. Next をクリックする。  
+![icarusSelectTasks](../images/S2_verilogSelectTasks.png)  
+1. Install をクリックする。  
+![icarus09](../images/S2_verilog_09.png)  
+1. インストール処理が終了すると、以下の画面が表示されるので "Finish" を押下して閉じる。
+![icarus_10](../images/S2_verilog_10.png)  
+> 確認：PowerShell を管理者権限で開いて次のコマンドを実行し、 Icarus Verilog のバージョンが表示されれば成功
+```
+iverilog -v
+```
+![icarus_final](../images/S2_verilog_final.png)
 
-- SLG47910 プロジェクト内での v ファイルを作成およびピン設定手順<br>
-  1.  Go Configure で作成したプロジェクトの GUI 開発画面を開く。<br>![vファイル作成01](../images/S2_v_01.png)
-  2.  画面上部にある "FPGA Editor" を押下する。<br>![vファイル作成02](../images/S2_v_02.PNG)<br>
-  　押下すると GUI 開発画面が以下の画面に移行する。この画面ではVerilogコードを作成・編集できる。<br>![vファイル作成02_editor](../images/S2_v_02_editor.png)
-  3.  Sources 内のフォルダ "Custom Code" を右クリックして "New Custom Module" を選択する。<br>![vファイル作成03](../images/S2_v_03.PNG)
-  4.  v ファイルの名前を入力する。<br>![vファイル作成04](../images/S2_v_04.png)
-  5.  "Create" を押下する。
-  6.  v ファイルにコーディングする。<br>（例：FPGA 側の LED を１秒間隔で点滅させる回路設計　blink.v）<br>
-  ``` 
-  (* top *)
-  module blink #(
-      parameter HALF_PERIOD_CYCLES = 50_000_000
-  )(
-      (* iopad_external_pin, clkbuf_inhibit *)
-      input clk,
+#### 10.1.2 SLG47910 プロジェクト内での v ファイルを作成およびピン設定手順<
+1. Go Configure Software Hub を開く。
+1. [9.3 SLG47910のプロジェクトの作り方](#93-SLG47910のプロジェクトの作り方)で作成したプロジェクトの GUI 開発画面を開く。  
+![vファイル作成01](../images/S2_v_01.png)  
+1. 画面上部にある "FPGA Editor" を押下する。  
+![vファイル作成02](../images/S2_v_02.PNG)  
+1. Sources 内のフォルダ "Custom Code" を右クリックする。  
+![SorcesCustom](../images/S2_verilogSorcesCustom.png)  
+1. New Custom Module をクリックする。  
+![vファイル作成03](../images/S2_v_03.PNG)  
+1. v ファイルの名前を入力する。  
+![vファイル作成04](../images/S2_v_04.png)  
+1. Create を押下する。  
+![FileCreate](../images/S2_verilogFileCreate.png)  
+1. 作成した v ファイルにコーディングする。  
+(例：FPGA 側の LED を１秒間隔で点滅させる回路設計　blink.v)
+    ``` 
+    (* top *)
+    module blink #(
+        parameter HALF_PERIOD_CYCLES = 50_000_000
+    )(
+        (* iopad_external_pin, clkbuf_inhibit *)
+        input clk,
 
-      (* iopad_external_pin *)
-      output LED,
+        (* iopad_external_pin *)
+        output LED,
 
-      (* iopad_external_pin *)
-      output LED_en,
+        (* iopad_external_pin *)
+        output LED_en,
 
-      (* iopad_external_pin *)
-      output clk_en
-  );
+        (* iopad_external_pin *)
+        output clk_en
+    );
 
-      reg [25:0] counter = 26'd0;
-      reg LED_status = 1'b0;
+        reg [25:0] counter = 26'd0;
+        reg LED_status = 1'b0;
 
-      assign clk_en = 1'b1;
-      assign LED_en = 1'b1;
-      assign LED = LED_status;
+        assign clk_en = 1'b1;
+        assign LED_en = 1'b1;
+        assign LED = LED_status;
 
-      always @(posedge clk) begin
-          if (counter == HALF_PERIOD_CYCLES - 1) begin
-              counter <= 26'd0;
-              LED_status <= ~LED_status;
-          end
-          else begin
-              counter <= counter + 1'b1;
-          end
-      end
+        always @(posedge clk) begin
+            if (counter == HALF_PERIOD_CYCLES - 1) begin
+                counter <= 26'd0;
+                LED_status <= ~LED_status;
+            end
+            else begin
+                counter <= counter + 1'b1;
+            end
+        end
 
-  endmodule
-  ```
-  7.  画面左上の "Save All" を押下して保存する。<br>![vファイル作成06](../images/S2_v_06.png)<br>
+    endmodule
+    ```
+1.  画面左上の "Save All" を押下して保存する。  
+![vファイル作成06](../images/S2_v_06.png)  
+>確認：下部の Genelal Log に 「Saving the state of the project.」 が表示されると成功。
+![allsave](../images/S2_verilogAllSave.png)  
 
-- v ファイル上のピン名と FPGA のピンを対応させる手順<br>
-  　v ファイルのコーディングを終えた後は、v ファイルに記載されている Verilog 信号を FPGA の物理ピンに対応させる必要がある。<br>
-  1.  GUI 開発画面（v ファイル記入できる方）の上部にある "I/O Planner" を押下する。<br>![pin01](../images/S2_pin_1.png)
-  2.  I/O Planner 内のチェック項目にある CLK, GPIO, OSC_ctrl にチェックを入れる<br>![pin02](../images/S2_pin_2.png)
-  3.  I/O Planner 内の一覧にある物理ピンに v ファイル上のピン名を設定していく。<br>この一覧から FUNCTION が OSC_CLK の行を探し、その PORT に clk と入力する。
-  4.  手順3と同様に FUNCTION が OSC_EN の行を探し、その PORT に clk_en と入力する。
-  5.  手順3と同様に FUNCTION が GPIO16_OUT の行を探し、その PORT に LED と入力する。
-  6.  手順3と同様に FUNCTION が GPIO16_OE の行を探し、その PORT に LED_en と入力する。<br>
-  > 確認：I/O Planner 内の一覧が以下の通りになっていれば良い。<br>![pin03](../images/S2_pin_3.png)
-  7.  画面左上の "Save All" を押下して保存する。
+#### 10.1.3 v ファイル上のピン名と FPGA のピンを対応させる手順
+本節ではv ファイルのコーディングで作成した Verilog 信号を FPGA の物理ピンに対応させるための手順を記載する。  
+1. GUI 開発画面（v ファイル記入できる方）の上部にある "I/O Planner" を押下する。  
+![pin01](../images/S2_pin_1.png)  
+1. I/O Planner 内のチェック項目にある CLK, GPIO, OSC_ctrl にチェックを入れる。  
+![pin02](../images/S2_pin_2.png)  
+1. I/O Planner 内の一覧にある物理ピンに v ファイル上のピン名を設定していくため、一覧から FUNCTION が OSC_CLK の行を探し、その PORT に clk と入力する。  
+![I/OCLK](../images/S2_pinIOFunc.png)  
+1. 手順3と同様に FUNCTION が OSC_EN の行を探し、その PORT に clk_en と入力する。  
+![I/OCLKEN](../images/S2_IOEN.png)  
+1. 手順3と同様に FUNCTION が GPIO16_OUT の行を探し、その PORT に LED と入力する。  
+![I/OLED](../images/S2_IOLED.png)  
+1. 手順3と同様に FUNCTION が GPIO16_OE の行を探し、その PORT に LED_en と入力する。  
+![I/OLEDen](../images/S2_IOLEDen.png)  
+    > 確認：I/O Planner 内の一覧が以下の通りになっていれば良い。  
+    ![pin03](../images/S2_pin_3.png)  
+1.  画面左上の "Save All" を押下して保存する。  
+![vファイル作成06](../images/S2_v_06.png)  
+>確認：下部の Genelal Log に 「Saving the state of the project.」 が表示されると成功。
+![allsave](../images/S2_verilogAllSave.png)  
 
 ### 10.2 シミュレーション
-　前章にて作成した v ファイルのシミュレーションを行う。このシミュレーションでは、Verilog などの HDL で記述したデジタル回路を動作させた際に発生する入出力信号の変化を波形で確認するアプリケーション **"GTKWave"** を使用する。また今回のシミュレーションのように、デジタル回路設計の動作検証のため、入力信号を与えて出力を監視し期待値と比較する仮想環境および仕組みを **テストベンチ** と呼ぶ。
+本節では作成した v ファイルのシミュレーションを行う方法を記載する。
+このシミュレーションでは、Verilog などの HDL で記述したデジタル回路を動作させた際に発生する入出力信号の変化を波形で確認するアプリケーション **"GTKWave"** を使用する。  
+また今回のシミュレーションのように、デジタル回路設計の動作検証のため、入力信号を与えて出力を監視し期待値と比較する仮想環境および仕組みを **テストベンチ** と呼ぶ。
 
-- Go Configure Software Hub 上での v ファイルのシミュレーション手順<br>
-  1.  GUI 開発画面（v ファイル記入できる方）の上部メニューから Options → Settings を選択する。<br>![simu01](../images/S2_simu_01.PNG)
-  2.  Tools を選択する。<br>![simu02](../images/S2_simu_02.PNG)
-  3.  Icarus Verilog において "Use system environment" のチェックを外す。<br>![simu03](../images/S2_simu_03.PNG)
-  4.  その下に Icarus Verilog の実行パスを設定する。<br>例）Icarus Verilog のインストール先が "C:\iverilog" の場合<br>-> C:\iverilog\bin<br>![simu04](../images/S2_simu_04.PNG)
-  5.  GTKWave においても "Use system environment" のチェックを外す。<br>![simu05](../images/S2_simu_05.PNG)
-  6.  その下に GTKWave の実行パスを設定する。<br>例）Icarus Verilog のインストール先が "C:\iverilog" の場合<br>-> C:\iverilog\gtkwave\bin<br>![simu06](../images/S2_simu_06.PNG)
-  7.  "OK" を押下する。
-  8.  新規テストベンチを作成するため、Sources 内のフォルダを右クリックして "New Custom Testbench" を選択する。（Sources 内のどのフォルダを右クリックしても、新規テストベンチは "Testbench" フォルダ下に配置される。）<br>![simu07](../images/S2_simu_07.PNG)
-  9.  新規テストベンチの名前を入力する。<br>![simu08](../images/S2_simu_08.png)
-  10. "Create" を押下する。
-  11. v ファイルにコーディングする。<br>（例：FPGA 側の LED を短時間で点滅させる回路設計　blink_tv.v）<br>※実機の FPGA では１秒間隔で LED を点滅させるが、テストベンチでは短時間で LED の動作確認をするため点滅間隔を短縮する。
-  ```
-  // Custom testbench
+#### 10.2.1 Go Configure Software Hub 上での v ファイルのシミュレーション手順
+本項では Go Configure Software Hub 上で作成した v ファイルのシミュレーションを行う手順を記載する。  
+1. GUI 開発画面（v ファイル記入できる方）の上部メニューから Options → Settings を選択する。  
+![simu01](../images/S2_simu_01.PNG)  
+2. Tools を選択する。  
+![simu02](../images/S2_simu_02.PNG)  
+3. Icarus Verilog において "Use system environment" のチェックを外す。  
+![simu03](../images/S2_simu_03.PNG)  
+4. その下に Icarus Verilog の実行パスを設定する。  
+例）Icarus Verilog のインストール先が "C:\iverilog" の場合  
+C:\iverilog\bin  
+![simu04](../images/S2_simu_04.PNG)  
+5. GTKWave においても "Use system environment" のチェックを外す。  
+![simu05](../images/S2_simu_05.PNG)  
+6. その下に GTKWave の実行パスを設定する。  
+例）Icarus Verilog のインストール先が "C:\iverilog" の場合  
+C:\iverilog\gtkwave\bin  
+![simu06](../images/S2_simu_06.PNG)  
+7. OK を押下する。  
+8. 新規テストベンチを作成するため、Sources 内のフォルダを右クリックして "New Custom Testbench" を選択する。
+(Sources 内のどのフォルダを右クリックしても、新規テストベンチは "Testbench" フォルダ下に配置される。)  
+![simu07](../images/S2_simu_07.PNG)
+9. 新規テストベンチの名前を入力する。  
+![simu08](../images/S2_simu_08.png)  
+1. "Create" をクリックする。  
+![Create](../images/S2_simuCreate.png)  
+1. v ファイルにコーディングする。  
+（例：FPGA 側の LED を短時間で点滅させる回路設計　blink_tv.v）  
+※実機の FPGA では１秒間隔で LED を点滅させるが、テストベンチでは短時間で LED の動作確認をするため点滅間隔を短縮する。
+    ```
+    // Custom testbench
 
-  `timescale 1ns / 1ps
+    `timescale 1ns / 1ps
 
-  module blink_tb;
+    module blink_tb;
 
-      // テスト対象の信号
-      reg clk;
+        // テスト対象の信号
+        reg clk;
 
-      wire LED;
-      wire LED_en;
-      wire clk_en;
+        wire LED;
+        wire LED_en;
+        wire clk_en;
 
-      // DUT（テスト対象回路）のインスタンス
-      blink #(
-          .HALF_PERIOD_CYCLES(5)
-      ) uut (
-          .clk(clk),
-          .LED(LED),
-          .LED_en(LED_en),
-          .clk_en(clk_en)
-      );
+        // DUT（テスト対象回路）のインスタンス
+        blink #(
+            .HALF_PERIOD_CYCLES(5)
+        ) uut (
+            .clk(clk),
+            .LED(LED),
+            .LED_en(LED_en),
+            .clk_en(clk_en)
+        );
 
-      // クロック生成（周期10ns）
-      initial begin
-          clk = 0;
-      end
+        // クロック生成（周期10ns）
+        initial begin
+            clk = 0;
+        end
 
-      always #5 clk = ~clk;
+        always #5 clk = ~clk;
 
-      // シミュレーション実行
-      initial begin
+        // シミュレーション実行
+        initial begin
 
-          // 波形ファイルの生成
-          $dumpfile("blink_tb.vcd");
-          $dumpvars(0, blink_tb);
+            // 波形ファイルの生成
+            $dumpfile("blink_tb.vcd");
+            $dumpvars(0, blink_tb);
 
-          // 初期状態
-          $display("Simulation Start");
+            // 初期状態
+            $display("Simulation Start");
 
-          // 25クロック分の動作を確認
-          repeat (25) begin
-              @(posedge clk);
-              #1;
-              $display("Time=%0t LED=%b",
-                       $time, LED);
-          end
+            // 25クロック分の動作を確認
+            repeat (25) begin
+                @(posedge clk);
+                #1;
+                $display("Time=%0t LED=%b",
+                        $time, LED);
+            end
 
-          $display("Simulation Finished");
+            $display("Simulation Finished");
 
-          $finish;
-      end
+            $finish;
+        end
 
-  endmodule
-  ```
-  11. "Save All" を押下して保存する。
-  12. 画面右上の Simulation → Run RTL Simulation を選択する。<br>![simu09](../images/S2_simu_09.PNG)
-  13. 作成したテストベンチを選択する。<br>![simu10](../images/S2_simu_10.png)
-  14. "Simulate" を押下する。正常に実行され構文エラーがなければ GTKWave が自動的に起動する。<br>![simu11](../images/S2_simu_11.png)
-  15. ここからは GTKWave を用いて波形確認を行う。<br>画面左上のテストベンチ（blink_tb）を押下する。![simu12](../images/S2_simu_12.PNG)
-  16. その下の信号一覧にある clk をダブルクリックする。clk（クロック）の波形を確認できるようになる。<br>![simu13](../images/S2_simu_13.png)
-  17. 信号一覧にある LED をダブルクリックする。LED出力の波形を確認できるようになる。<br>![simu14](../images/S2_simu_14.png)
-  18. 画面左上の Zoom Fit を押下する。<br>![simu15](../images/S2_simu_15.PNG)<br>
-  > 確認：以下のように LED 出力の波形が 100ns 周期で反転することを確認できれば成功<br>![simu16](../images/S2_simu_16.png)
+    endmodule
+    ```
+1. "Save All" を押下して保存する。
+1. 画面右上の Simulation → Run RTL Simulation を選択する。<br>![simu09](../images/S2_simu_09.PNG)
+1 作成したテストベンチを選択する。<br>![simu10](../images/S2_simu_10.png)
+1. "Simulate" を押下する。正常に実行され構文エラーがなければ GTKWave が自動的に起動する。<br>![simu11](../images/S2_simu_11.png)
+1. ここからは GTKWave を用いて波形確認を行う。<br>画面左上のテストベンチ（blink_tb）を押下する。![simu12](../images/S2_simu_12.PNG)
+1. その下の信号一覧にある clk をダブルクリックする。clk（クロック）の波形を確認できるようになる。<br>![simu13](../images/S2_simu_13.png)
+1. 信号一覧にある LED をダブルクリックする。LED出力の波形を確認できるようになる。<br>![simu14](../images/S2_simu_14.png)
+1. 画面左上の Zoom Fit を押下する。<br>![simu15](../images/S2_simu_15.PNG)<br>
+> 確認：以下のように LED 出力の波形が 100ns 周期で反転することを確認できれば成功<br>![simu16](../images/S2_simu_16.png)
 
 ### 10.3 回路データ（.bin）の作り方
 　前章で v ファイルのシミュレーションで正常に動作することを確認できたので、次は回路データを bin ファイル（ビットストリーム）として出力していく。
 
-  1.  GUI 開発画面（v ファイル記入できる方）の左下にある "Synthesize" を押下する。正常に終了すると✅マークが表示される。<br>![bin01](../images/S2_bin_1.PNG)
-  2.  その下の "Generate Bitstream" を押下する。正常に終了すると✅マークが表示される。<br>![bin02](../images/S2_bin_2.PNG)
-  3.  9.3章の手順8で指定した、プロジェクトの保存場所（Location）の以下のパスに FPGA_bitstream_MCU.bin が生成されていることを確認する。<br>
-      ```
-      ffpga/
-        └── build/
-             └── bitstream/
-                  └── FPGA_bitstream_MCU.bin
-      ```
-      例）Location = C:\Sample_Project の場合<br>"C:\Sample_Project\ffpga\build\bitstream\FPGA_bitstream_MCU.bin"<br>![bin03](../images/S2_bin_3.PNG)
+1.  GUI 開発画面（v ファイル記入できる方）の左下にある "Synthesize" を押下する。正常に終了すると✅マークが表示される。<br>![bin01](../images/S2_bin_1.PNG)
+2.  その下の "Generate Bitstream" を押下する。正常に終了すると✅マークが表示される。<br>![bin02](../images/S2_bin_2.PNG)
+3.  9.3章の手順8で指定した、プロジェクトの保存場所（Location）の以下のパスに FPGA_bitstream_MCU.bin が生成されていることを確認する。<br>
+    ```
+    ffpga/
+    └── build/
+            └── bitstream/
+                └── FPGA_bitstream_MCU.bin
+    ```
+    例）Location = C:\Sample_Project の場合<br>"C:\Sample_Project\ffpga\build\bitstream\FPGA_bitstream_MCU.bin"<br>![bin03](../images/S2_bin_3.PNG)
 
 ### 10.4 bin ファイルを Shrike-lite に保存し実行する
-  前章で出力した bin ファイルを、実際に Shrike-lite に保存して実行していく。
+前章で出力した bin ファイルを、実際に Shrike-lite に保存して実行していく。
 
-  1.  Shrike-lite を PC に接続する。エクスプローラーに「USB ドライブ（D:）」が表示される。<br>![flash01](../images/S2_flash_1.png)
-  2.  FPGA_bitstream_MCU.bin を USB ドライブにコピーする。<br>![flash02](../images/S2_flash_2.png)
-  3.  Thonny を起動する。
-  4.  Thonny のシェルで以下のコマンドを実行する。<br>
-      ```
-      >>> import shrike                         
-      >>> shrike.flash("FPGA_bitstream_MCU.bin")
-      ```
-      > 確認：正常に実行されていればシェルに以下のメッセージが表示される。<br>![flash03](../images/S2_flash_3.png)<br>そして Shrike-lite の FPGA 側 LED が１秒間隔で点滅していれば成功。<br>![flash_final](../images/S2_flash_final.png)
-      
-      ※ FPGA の LED 点滅を停止する際は以下のコマンドを実行する。<br>
-      ```
-      >>> shrike.reset()
-      ```
+1.  Shrike-lite を PC に接続する。エクスプローラーに「USB ドライブ（D:）」が表示される。<br>![flash01](../images/S2_flash_1.png)
+2.  FPGA_bitstream_MCU.bin を USB ドライブにコピーする。<br>![flash02](../images/S2_flash_2.png)
+3.  Thonny を起動する。
+4.  Thonny のシェルで以下のコマンドを実行する。<br>
+    ```
+    >>> import shrike                         
+    >>> shrike.flash("FPGA_bitstream_MCU.bin")
+    ```
+    > 確認：正常に実行されていればシェルに以下のメッセージが表示される。<br>![flash03](../images/S2_flash_3.png)<br>そして Shrike-lite の FPGA 側 LED が１秒間隔で点滅していれば成功。<br>![flash_final](../images/S2_flash_final.png)
+    
+    ※ FPGA の LED 点滅を停止する際は以下のコマンドを実行する。<br>
+    ```
+    >>> shrike.reset()
+    ```
 
 <!-- ボード独自の追加章がある場合は、ここから「## 9. 〜」として追加する -->
 
