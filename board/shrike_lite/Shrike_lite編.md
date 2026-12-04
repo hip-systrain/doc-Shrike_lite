@@ -125,7 +125,7 @@
 
 - SLG47910 プロジェクト内での v ファイルを作成およびピン設定手順<br>
   1.  Go Configure で作成したプロジェクトの GUI 開発画面を開く。<br>![vファイル作成01](../images/S2_v_01.png)
-  2.  画面上部にある "FPGA Editor" を押下する。<br>![vファイル作成02](../images/S2_v_02.png)<br>
+  2.  画面上部にある "FPGA Editor" を押下する。<br>![vファイル作成02](../images/S2_v_02.PNG)<br>
   　押下すると GUI 開発画面が以下の画面に移行する。この画面ではVerilogコードを作成・編集できる。<br>![vファイル作成02_editor](../images/S2_v_02_editor.png)
   3.  Sources 内のフォルダ "Custom Code" を右クリックして "New Custom Module" を選択する。<br>![vファイル作成03](../images/S2_v_03.PNG)
   4.  v ファイルの名前を入力する。<br>![vファイル作成04](../images/S2_v_04.png)
@@ -255,8 +255,7 @@
   11. "Save All" を押下して保存する。
   12. 画面右上の Simulation → Run RTL Simulation を選択する。<br>![simu09](../images/S2_simu_09.PNG)
   13. 作成したテストベンチを選択する。<br>![simu10](../images/S2_simu_10.png)
-  14. "Simulate" を押下する。<br>
-  > 確認：正常に実行され構文エラーがなければ GTKWave が自動的に起動します。<br>![simu11](../images/S2_simu_11.png)
+  14. "Simulate" を押下する。正常に実行され構文エラーがなければ GTKWave が自動的に起動する。<br>![simu11](../images/S2_simu_11.png)
   15. ここからは GTKWave を用いて波形確認を行う。<br>画面左上のテストベンチ（blink_tb）を押下する。![simu12](../images/S2_simu_12.PNG)
   16. その下の信号一覧にある clk をダブルクリックする。clk（クロック）の波形を確認できるようになる。<br>![simu13](../images/S2_simu_13.png)
   17. 信号一覧にある LED をダブルクリックする。LED出力の波形を確認できるようになる。<br>![simu14](../images/S2_simu_14.png)
