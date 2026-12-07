@@ -692,7 +692,7 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
 ![RenesasPrefecture](../images/S2_renesasPrefecture.png)  
 1. 市区に**横浜市西区**を入力する。
 ![RenesasCity](../images/S2_renesasCity.png)  
-1. サイトポリシー、プライバシーポリシー、及び輸出管理法や関連規則に同意いたします。に**チェック**を入れる。
+1. 「サイトポリシー、プライバシーポリシー、及び輸出管理法や関連規則に同意いたします。」に**チェック**を入れる。
 ![RenesasPolicy](../images/S2_renesasPolicy.png)  
 1. アカウントの新規作成をクリックする。  
 ![RenesasAccount](../images/S2_renesasAccount.png)  
@@ -727,7 +727,7 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
     >確認：go-configure-sw-hub-v6.56.002-win64.zip がダウンロードされると成功。  
     ![Download](../images/S2_InstallerDownload.png)  
 1. ダウンロードした zip ファイルを右クリックする。  
-![zipRightClick](image.png)
+![zipRightClick](../images/S2_ZipRightClick.png)  
 1. すべて展開をクリックする。
 ![zipfileOpen](../images/S2_ZipOpen.png)  
 1. 任意の展開先を選択する。  
