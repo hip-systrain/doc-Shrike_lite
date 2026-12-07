@@ -189,7 +189,7 @@ Shrike-lite で MicroPython のプログラムを実行するために必要な 
     ```
 1. 画面上部のツールバーから緑色の再生ボタンの**現在のスクリプトを実行**をクリック。または **F5 キー**を押下して実行する。  
 ![実行押下箇所画面](../images/S1_ThonnyRun.png)  
-    >確認：シェルに <module 'shrike' from 'shrike.py'> と表示されれば、Shrike モジュールが正常に読み込まれ、Thonny と Shrike-lite 間の通信ができていることを確認できる。  
+    >確認：シェルに <module 'shrike' from 'shrike.py'> と表示されれば、Shrike モジュールが正常に読み込まれ、Thonny と Shrike-lite 間の通信ができているため、成功。  
     ![書き込み確認画面](../images/S1_ShrikeOK.png)  
 
 ## 2. シリアルターミナルの使い方
@@ -327,8 +327,8 @@ print("Hello Shrike-lite")
 1. 作成した main.py を Shrike-lite のボード上に保存する。  
    保存方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「ボードへのファイル転送」を参照する。  
 1. Thonny 下部のシェルで Ctrl キー + D キーを押下し、ボードの再起動をする。  
-    >確認：Shrike-lite 基板上の LED が 0.5 秒間隔で点灯・消灯を繰り返すことを確認する。  
-    ![LED箇所画像](../images/S1_LED.png)
+    >確認：Shrike-lite 基板上の LED が 0.5 秒間隔で点灯・消灯を繰り返していれば成功。  
+    ![LED箇所画像](../images/S1_LED.png)  
     >注意：プログラムを停止する場合は、 Thonny 下部のシェルをクリックし、Ctrl キー + C キーを押下する。 
 
 ### 4.2 題材2:ボタン入力
@@ -367,8 +367,8 @@ print("Hello Shrike-lite")
 1. 作成した main.py を Shrike-lite のボード上に保存する。  
    保存方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「ボードへのファイル転送」を参照する。  
 1. Thonny 下部のシェルで Ctrl キー + D キーを押下し、ボードの再起動をする。  
-    >確認：ボタンを押下している間、 Shrike-lite 基板上の LED が点灯していることを確認する。  
-    ![LED箇所画像](../images/S1_LED.png)
+    >確認：ボタンを押下している間、 Shrike-lite 基板上の LED が点灯していれば成功。  
+    ![LED箇所画像](../images/S1_LED.png)  
     >注意：プログラムを停止する場合は、 Thonny 下部のシェルをクリックし、Ctrlキー + C キーを押下する。  
 
 ### 4.3 題材3:UART出力
@@ -409,7 +409,7 @@ print("Hello Shrike-lite")
 1. 作成した main.py を Shrike-lite のボード上に保存する。  
    保存方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「ボードへのファイル転送」を参照する。  
 1. Thonny 下部のシェルで Ctrl キー + D キーを押下し、ボードの再起動をする。  
-    >確認： Thonny のシェルにボタンを押下した回数が表示されることを確認する。  
+    >確認： Thonny のシェルにボタンを押下した回数が表示されれば成功。  
     ![押下回数確認画面](../images/S1_Theme3.png)  
     >注意：プログラムを停止する場合は、 Thonny 下部のシェルをクリックし、Ctrl キー + C キーを押下する。  
 
@@ -442,8 +442,8 @@ Shrike-lite 基板上にある LED を使用するため、配線は不要。
 1. 作成した main.py を Shrike-lite のボード上に保存する。  
    保存方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「ボードへのファイル転送」を参照する。  
 1. Thonny 下部のシェルで Ctrl キー + D キーを押下し、ボードの再起動をする。  
-    >確認：プログラムを実行し、 Shrike-lite 基板上の LED が 1 秒間隔で点灯・消灯を繰り返すことを確認する。  
-    ![LED箇所画像](../images/S1_LED.png)
+    >確認：プログラムを実行し、 Shrike-lite 基板上の LED が 1 秒間隔で点灯・消灯を繰り返していれば成功。  
+    ![LED箇所画像](../images/S1_LED.png)  
     >注意：本プログラムは、タイマ割込みによって LED の点滅を制御するため、プログラムの実行終了後もタイマ割込みが継続する。そのため、通常のプログラムのように Ctrl キー + C キーで停止することはできない。  
 
 ## 5. コーディング・ビルド・書込み(FreeRTOS)
@@ -464,10 +464,21 @@ Shrike-lite 基板上にある LED を使用するため、配線は不要。
 | 症状 | 原因 | 対処 |
 |---|---|---|
 | | | |
+| Thonny のインストール時に、セキュリティに関する警告が表示され、インストールできない | セキュリティ設定によって、インストーラーの実行がブロックされている可能性がある | 講師に確認し、必要に応じてセキュリティ設定を一時的に変更してもらう |
+| Icarus Verilog for Windows のインストール時に、セキュリティに関する警告が表示され、インストールできない | セキュリティ設定によって、インストーラーの実行がブロックされている可能性がある | 講師に確認し、必要に応じてセキュリティ設定を一時的に変更してもらう |
+| Go Configure Software Hub のインストーラーを展開するときにセキュリティに関する警告が表示され、一部ファイルがブロックされる。 | セキュリティ設定により、展開した一部ファイルが PUA (望ましくない可能性のあるアプリケーション)と認識される可能性がある。 | 存在しなくてもインストールは問題なくできるが、講師に確認し、そのまま進めてもよいか判断をしてもらう |
+| BOOT ボタンを押しながら USB 接続しても、USB ドライブとして認識されない | セキュリティ設定によって、USB デバイスへのアクセスが制限されている可能性がある | 講師に確認し、セキュリティ設定や USB デバイスの使用制限を確認してもらう |
+| Shrike-lite を USB 接続すると、「USB ドライブをスキャンして修復しますか？」と表示される | Windows が USB ドライブの FAT ファイルシステムに問題があると検出している可能性がある | そのまま使用する場合は「キャンセル」を選択する。警告が繰り返し表示される場合は、USB ドライブ内のファイルをバックアップしたうえで、エラーチェックを実施する。 |
+| 誤って Raspberry Pi Pico 用の MicroPython ファームウェアを書き込んでしまった | Shrike-lite 用ではなく、Raspberry Pi Pico 用のファームウェアを書き込んでいる | [1.3.3 Shrike-専用 Micropython の書き込み ](#133-shrike-専用-micropython-の書き込み)を確認し、Shrike-lite 用の MicroPython ファームウェアを改めて書き込む |
+| マイコンを USB 接続して Thonnyを実行すると「Unable to connect to COM: could not open port 'COM': PermissionError(アクセスが拒否されました)」と表示される | Thonny 以外のアプリケーションが COM ポートに接続している可能性がある | COM ポートが接続されているアプリケーションを終了し、 Thonny を再起動する。 |
+| マイコンにアップロードしたファイルが Thonny で表示されない | マイコンと Thonny でファイル一覧の同期不良が起きている可能性がある | Thonny の上部にある赤のバックエンドをストップリスタートをクリックすることで表示される |
 
 ## 8. 参考資料
-
-- 
+- [Shrike-lite 編 手順書づくりの進め方](https://docs.google.com/presentation/d/1sjD2kLxCynaxqGSeEuPb-ZoHnahc0-ii_meBPRApkbs/edit?usp=drive_link)
+- [手順書テンプレートの使い方](https://docs.google.com/presentation/d/1Bl2NqJz9W8lAkm-M4A8aKznSpVRzpFoKyBHCuVhZBM0/edit?usp=drive_link)
+- [Shrike 公式ドキュメント](https://vicharak-in.github.io/shrike/)
+- [Shrike-lite 公式回路図](https://github.com/vicharak-in/shrike/blob/main/hardware/shrike-lite/kicad/v1_r0.5/Shrike-lite_Schematics.pdf)
+- [RP2040 データシート](https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-2-rp2040-datasheet.pdf)  
 
 <!-- ボード独自の追加章がある場合は、ここから「## 9. 〜」として追加する -->
 
