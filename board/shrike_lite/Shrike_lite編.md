@@ -140,7 +140,7 @@ iverilog -v
 ```
 ![icarus_final](../images/S2_verilog_final.png)
 
-#### 10.1.2 SLG47910 プロジェクト内での v ファイルを作成およびピン設定手順<
+#### 10.1.2 SLG47910 プロジェクト内での v ファイルを作成およびピン設定手順
 1. Go Configure Software Hub を開く。
 1. [9.3 SLG47910のプロジェクトの作り方](#93-SLG47910のプロジェクトの作り方)で作成したプロジェクトの GUI 開発画面を開く。  
 ![vファイル作成01](../images/S2_v_01.png)  
@@ -199,7 +199,7 @@ iverilog -v
 ![allsave](../images/S2_verilogAllSave.png)  
 
 #### 10.1.3 v ファイル上のピン名と FPGA のピンを対応させる手順
-本節ではv ファイルのコーディングで作成した Verilog 信号を FPGA の物理ピンに対応させるための手順を記載する。  
+本節では v ファイルのコーディングで作成した Verilog 信号を FPGA の物理ピンに対応させるための手順を記載する。  
 1. Go Configure Software Hub を開く。
 1. [9.3 SLG47910のプロジェクトの作り方](#93-SLG47910のプロジェクトの作り方)で作成したプロジェクトの GUI 開発画面を開く。  
 ![vファイル作成01](../images/S2_v_01.png)  
