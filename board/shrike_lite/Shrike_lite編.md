@@ -171,7 +171,7 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
 ![RenesasFirstName](../images/S2_renesasFirstName.png)    
 1. 会社名に**株式会社ヒップ**を入力する。  
 ![RenesasCompanyName](../images/S2_renesasCompanyName.png)    
-1. 職種の項目で**該当なし**で選択する。  
+1. 職種の項目で**該当なし**を選択する。  
 ![RenesasJobName](../images/S2_renesasJobName.png)  
 1. Distributor Preference で**その他**を選択する。  
 ![renesasDistributorPreference](../images/S2_renesasDistributorPreference.png)  
@@ -218,6 +218,8 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
     >確認：go-configure-sw-hub-v6.56.002-win64.zip がダウンロードされると成功。  
     ![Download](../images/S2_InstallerDownload.png)  
 1. ダウンロードした zip ファイルを右クリックする。  
+![zipRightClick](image.png)
+1. すべて展開をクリックする。
 ![zipfileOpen](../images/S2_ZipOpen.png)  
 1. 任意の展開先を選択する。  
 ![FileLocate](../images/S2_FileLocate.png)  
@@ -241,7 +243,7 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
 ![GSCH11](../images/S2_GCSH_11.png)  
 1. 正常にインストール終了した後は "Finish" を押下して Window を閉じる。  
 ![GSCH12](../images/S2_GCSH_11_Finish.png)  
-    >確認：デスクトップに Go Configure Software Hub のアイコンをクリックする。  
+    >確認：デスクトップに Go Configure Software Hub のアイコンをダブルクリックする。  
     ![GCSHアイコン](../images/S2_icon_GCSH.png)  
     アプリを起動し、以下の画面が表示されればインストール成功です。  
     ![GCSHデスクトップ](../images/S2_GCSH_Final.png)  
@@ -268,12 +270,12 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
 ![crete](../images/S2_SLGCreate.png)  
 1. Project Setting が開かれたら、設定を変更せずに OK をクリックする。  
 ![ProjectSetting](../images/S2_ProjectSetting.png)  
->確認：以下の GUI 開発画面 (ForgeFPGA Workshop )が表示されれば、回路データの開発環境は作成は成功。  
+>確認：以下の GUI 開発画面 (ForgeFPGA Workshop) が表示されれば、SLG47910のプロジェクトの作成は成功。  
 ![SLG_final](../images/S2_SLG_final.png)  
 
 ### 9.4 ピン割り当て
 本節では、 Shrike-lite ではマイコンと FPGA が互いに信号をやり取りできるようにするため、特定のピン (GPIO) が基板上の配線を介して接続されている。  
-接続されているピンは、マイコンと FPGA の GPIO 番号は異なるため、以下の表に、接続しているピンの組合せと主な役割を記載する。  
+以下の表に、マイコンと FPGA が接続しているピンの組合せと主な役割を記載する。  
 | マイコン | FPGA | 主な役割 |
 |---|---|---|
 | GPIO2 | GPIO3 | SPIクロック |
