@@ -465,10 +465,13 @@ Shrike-lite 基板上にある LED を使用するため、配線は不要。
 | Go Configure Software Hub のインストーラーを展開するときにセキュリティに関する警告が表示され、一部ファイルがブロックされる。 | セキュリティ設定により、展開した一部ファイルが PUA (望ましくない可能性のあるアプリケーション)と認識される可能性がある。 | 存在しなくてもインストールは問題なくできるが、講師に確認し、そのまま進めてもよいか判断をしてもらう |
 | BOOT ボタンを押しながら USB 接続しても、USB ドライブとして認識されない | セキュリティ設定によって、USB デバイスへのアクセスが制限されている可能性がある | 講師に確認し、セキュリティ設定や USB デバイスの使用制限を確認してもらう |
 | Shrike-lite を USB 接続すると、「USB ドライブをスキャンして修復しますか？」と表示される | Windows が USB ドライブの FAT ファイルシステムに問題があると検出している可能性がある | そのまま使用する場合は「キャンセル」を選択する。警告が繰り返し表示される場合は、USB ドライブ内のファイルをバックアップしたうえで、エラーチェックを実施する。 |
-| 誤って Raspberry Pi Pico 用の MicroPython ファームウェアを書き込んでしまった | Shrike-lite 用ではなく、Raspberry Pi Pico 用のファームウェアを書き込んでいる | [1.3.3 Shrike-専用 Micropython の書き込み ](#133-shrike-専用-micropython-の書き込み)Shrike-lite 用の MicroPython ファームウェアを改めて書き込む |
+| 誤って Raspberry Pi Pico 用の MicroPython ファームウェアを書き込んでしまった | Shrike-lite 用ではなく、Raspberry Pi Pico 用のファームウェアを書き込んでいる | [1.3.3 Shrike-専用 Micropython の書き込み ](#133-shrike-専用-micropython-の書き込み)を確認し、Shrike-lite 用の MicroPython ファームウェアを改めて書き込む |
 | マイコンを USB 接続して Thonnyを実行すると「Unable to connect to COM: could not open port 'COM': PermissionError(アクセスが拒否されました)」と表示される | Thonny 以外のアプリケーションが COM ポートに接続している可能性がある | COM ポートが接続されているアプリケーションを終了し、 Thonny を再起動する。 |
+| マイコンにアップロードしたファイルが Thonny で表示されない | マイコンと Thonny でファイル一覧の同期不良が起きている可能性がある | Thonny の上部にある赤のバックエンドをストップリスタートをクリックすることで表示される |
 
 ## 8. 参考資料
+- [Shrike-lite 編 手順書づくりの進め方](https://docs.google.com/presentation/d/1sjD2kLxCynaxqGSeEuPb-ZoHnahc0-ii_meBPRApkbs/edit?usp=drive_link)
+- [手順書テンプレートの使い方](https://docs.google.com/presentation/d/1Bl2NqJz9W8lAkm-M4A8aKznSpVRzpFoKyBHCuVhZBM0/edit?usp=drive_link)
 - [Shrike 公式ドキュメント](https://vicharak-in.github.io/shrike/)
 - [Shrike-lite 公式回路図](https://github.com/vicharak-in/shrike/blob/main/hardware/shrike-lite/kicad/v1_r0.5/Shrike-lite_Schematics.pdf)
 - [RP2040 データシート](https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-2-rp2040-datasheet.pdf)  
