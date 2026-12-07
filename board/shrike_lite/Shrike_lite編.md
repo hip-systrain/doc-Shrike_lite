@@ -200,7 +200,12 @@ iverilog -v
 
 #### 10.1.3 v ファイル上のピン名と FPGA のピンを対応させる手順
 本節ではv ファイルのコーディングで作成した Verilog 信号を FPGA の物理ピンに対応させるための手順を記載する。  
-1. GUI 開発画面（v ファイル記入できる方）の上部にある "I/O Planner" を押下する。  
+1. Go Configure Software Hub を開く。
+1. [9.3 SLG47910のプロジェクトの作り方](#93-SLG47910のプロジェクトの作り方)で作成したプロジェクトの GUI 開発画面を開く。  
+![vファイル作成01](../images/S2_v_01.png)  
+1. 画面上部にある "FPGA Editor" を押下する。  
+![vファイル作成02](../images/S2_v_02.PNG)  
+1. 画面の上部にある "I/O Planner" を押下する。  
 ![pin01](../images/S2_pin_1.png)  
 1. I/O Planner 内のチェック項目にある CLK, GPIO, OSC_ctrl にチェックを入れる。  
 ![pin02](../images/S2_pin_2.png)  
@@ -226,32 +231,47 @@ iverilog -v
 
 #### 10.2.1 Go Configure Software Hub 上での v ファイルのシミュレーション手順
 本項では Go Configure Software Hub 上で作成した v ファイルのシミュレーションを行う手順を記載する。  
-1. GUI 開発画面（v ファイル記入できる方）の上部メニューから Options → Settings を選択する。  
+1. Go Configure Software Hub を開く。
+1. [9.3 SLG47910のプロジェクトの作り方](#93-SLG47910のプロジェクトの作り方)で作成したプロジェクトの GUI 開発画面を開く。  
+![vファイル作成01](../images/S2_v_01.png)  
+1. 画面上部にある FPGA Editor を押下する。  
+![vファイル作成02](../images/S2_v_02.PNG)  
+1. 画面上部にあるメニューから Options をクリックする。
+![alt text](../images/S2_simu_Options.png)  
+1. Settings をクリックする。  
 ![simu01](../images/S2_simu_01.PNG)  
-2. Tools を選択する。  
+1. Tools をクリックする。  
 ![simu02](../images/S2_simu_02.PNG)  
-3. Icarus Verilog において "Use system environment" のチェックを外す。  
+1. Use system environment のチェックを外す。  
 ![simu03](../images/S2_simu_03.PNG)  
-4. その下に Icarus Verilog の実行パスを設定する。  
-例）Icarus Verilog のインストール先が "C:\iverilog" の場合  
-C:\iverilog\bin  
-![simu04](../images/S2_simu_04.PNG)  
-5. GTKWave においても "Use system environment" のチェックを外す。  
+1. その下の Icarus Verilog に実行パスを設定する。  
+実行パスの確認は、管理者でターミナルを起動し、次のコマンドを入力する。  
+    ```
+    where.exe iverilog.exe
+    ```
+    ![simu04](../images/S2_simu_04.PNG)  
+1. Use system environment のチェックを外す。  
 ![simu05](../images/S2_simu_05.PNG)  
-6. その下に GTKWave の実行パスを設定する。  
-例）Icarus Verilog のインストール先が "C:\iverilog" の場合  
-C:\iverilog\gtkwave\bin  
-![simu06](../images/S2_simu_06.PNG)  
-7. OK を押下する。  
-8. 新規テストベンチを作成するため、Sources 内のフォルダを右クリックして "New Custom Testbench" を選択する。
-(Sources 内のどのフォルダを右クリックしても、新規テストベンチは "Testbench" フォルダ下に配置される。)  
-![simu07](../images/S2_simu_07.PNG)
-9. 新規テストベンチの名前を入力する。  
+1. その下の GTKWave の実行パスを設定する。  
+実行パスの確認は、管理者でターミナルを起動し、次のコマンドを入力する。  
+    ```
+    where.exe gtkwave.exe
+    ```  
+    ![simu06](../images/S2_simu_06.PNG)  
+1. OK を押下する。  
+![simuOK](../images/S2_simu_OK.png)  
+1. 新規テストベンチを作成するため、Sources 内のフォルダを右クリックする。  
+![simuTestBench](../images/S2_simu_TestBench.png)  
+1. New Custom Testbench をクリックする。  
+![simu07](../images/S2_simu_07.PNG)  
+1. テストベンチの名前を入力する。  
 ![simu08](../images/S2_simu_08.png)  
 1. "Create" をクリックする。  
 ![Create](../images/S2_simuCreate.png)  
-1. v ファイルにコーディングする。  
-（例：FPGA 側の LED を短時間で点滅させる回路設計　blink_tv.v）  
+    >確認：作成したテストベンチ名_tb.tv のファイルが生成されていれば成功。
+    ![testbenchcheck](../images/S2_TestBenchCraft.png)  
+1. 作成された vt ファイルにコーディングする。  
+(例： FPGA 側の LED を短時間で点滅させる回路設計　blink_tv.vt )  
 ※実機の FPGA では１秒間隔で LED を点滅させるが、テストベンチでは短時間で LED の動作確認をするため点滅間隔を短縮する。
     ```
     // Custom testbench
@@ -309,44 +329,73 @@ C:\iverilog\gtkwave\bin
 
     endmodule
     ```
-1. "Save All" を押下して保存する。
-1. 画面右上の Simulation → Run RTL Simulation を選択する。<br>![simu09](../images/S2_simu_09.PNG)
-1 作成したテストベンチを選択する。<br>![simu10](../images/S2_simu_10.png)
-1. "Simulate" を押下する。正常に実行され構文エラーがなければ GTKWave が自動的に起動する。<br>![simu11](../images/S2_simu_11.png)
-1. ここからは GTKWave を用いて波形確認を行う。<br>画面左上のテストベンチ（blink_tb）を押下する。![simu12](../images/S2_simu_12.PNG)
-1. その下の信号一覧にある clk をダブルクリックする。clk（クロック）の波形を確認できるようになる。<br>![simu13](../images/S2_simu_13.png)
-1. 信号一覧にある LED をダブルクリックする。LED出力の波形を確認できるようになる。<br>![simu14](../images/S2_simu_14.png)
-1. 画面左上の Zoom Fit を押下する。<br>![simu15](../images/S2_simu_15.PNG)<br>
-> 確認：以下のように LED 出力の波形が 100ns 周期で反転することを確認できれば成功<br>![simu16](../images/S2_simu_16.png)
+1. Save All をクリックして保存する。  
+![simuSave](../images/S2_simu_save.png)  
+1. 画面右上の Simulaton をクリックする。  
+![simulation](../images/S2_simu_simulation.png)  
+1. Run RTL Simulation をクリックする。  
+![simu09](../images/S2_simu_09.PNG)  
+1 作成したテストベンチを選択する。  
+![simu10](../images/S2_simu_10.png)  
+1. Simulate を押下する。  
+![simuCraft](../images/S2_simuCraft.png)  
+    >確認：正常に実行され構文エラーがなければ GTKWave が自動的に起動する。　　
+    ![simu11](../images/S2_simu_11.png)　　
+1. GTKWave を用いて波形確認を行うため、画面左上のテストベンチ（blink_tb）をクリックする。  
+![simu12](../images/S2_simu_12.PNG)  
+1. 信号一覧にある clk をダブルクリックするとclk（クロック）の波形を確認できるようになる。  
+![simu13](../images/S2_simu_13.png)  
+1. 信号一覧にある LED をダブルクリックする。LED出力の波形を確認できるようになる。  
+![simu14](../images/S2_simu_14.png)  
+1. 画面左上の Zoom Fit を押下する。  
+![simu15](../images/S2_simu_15.PNG)  
+> 確認：以下のように LED 出力の波形が 100ns 周期で反転することを確認できれば成功。  
+![simu16](../images/S2_simu_16.png)  
 
-### 10.3 回路データ（.bin）の作り方
-　前章で v ファイルのシミュレーションで正常に動作することを確認できたので、次は回路データを bin ファイル（ビットストリーム）として出力していく。
-
-1.  GUI 開発画面（v ファイル記入できる方）の左下にある "Synthesize" を押下する。正常に終了すると✅マークが表示される。<br>![bin01](../images/S2_bin_1.PNG)
-2.  その下の "Generate Bitstream" を押下する。正常に終了すると✅マークが表示される。<br>![bin02](../images/S2_bin_2.PNG)
-3.  9.3章の手順8で指定した、プロジェクトの保存場所（Location）の以下のパスに FPGA_bitstream_MCU.bin が生成されていることを確認する。<br>
+### 10.3 回路データ (.bin) の作り方
+本節では回路データを bin ファイル（ビットストリーム）として出力する方法を記載する。  
+1. Go Configure Software Hub を開く。
+1. [9.3 SLG47910のプロジェクトの作り方](#93-SLG47910のプロジェクトの作り方)で作成したプロジェクトの GUI 開発画面を開く。  
+![vファイル作成01](../images/S2_v_01.png)  
+1. 画面上部にある FPGA Editor を押下する。  
+![vファイル作成02](../images/S2_v_02.PNG)  
+1. 左下にある Synthesize をクリックする。  
+![bin01](../images/S2_bin_1.PNG)  
+    > 確認：正常に終了すると✅マークが表示される。  
+    ![binsave](../images/S2_binSave.png)  
+1. その下の "Generate Bitstream" をクリックする。  
+![bin02](../images/S2_bin_2.PNG)  
+    >確認：正常に終了すると✅マークが表示される。  
+    ![binbit](../images/S2_binBit.png)  
+1. [9.3 SLG47910のプロジェクトの作り方](#93-SLG47910のプロジェクトの作り方)の手順 8 で指定した、プロジェクトの保存場所（Location）の以下のパスに FPGA_bitstream_MCU.bin が生成されていることを確認する。  
     ```
     ffpga/
     └── build/
             └── bitstream/
                 └── FPGA_bitstream_MCU.bin
     ```
-    例）Location = C:\Sample_Project の場合<br>"C:\Sample_Project\ffpga\build\bitstream\FPGA_bitstream_MCU.bin"<br>![bin03](../images/S2_bin_3.PNG)
+    例）Location = C:\Sample_Project の場合  
+    "C:\Sample_Project\ffpga\build\bitstream\FPGA_bitstream_MCU.bin"  
+    ![bin03](../images/S2_bin_3.PNG)  
 
 ### 10.4 bin ファイルを Shrike-lite に保存し実行する
-前章で出力した bin ファイルを、実際に Shrike-lite に保存して実行していく。
+本節では前節で出力した bin ファイルを、実際に Shrike-lite に保存して実行していく手順を記載する。
 
-1.  Shrike-lite を PC に接続する。エクスプローラーに「USB ドライブ（D:）」が表示される。<br>![flash01](../images/S2_flash_1.png)
-2.  FPGA_bitstream_MCU.bin を USB ドライブにコピーする。<br>![flash02](../images/S2_flash_2.png)
-3.  Thonny を起動する。
-4.  Thonny のシェルで以下のコマンドを実行する。<br>
+1.  Shrike-lite を PC に接続する。エクスプローラーに「USB ドライブ（D:）」が表示される。  
+![flash01](../images/S2_flash_1.png)  
+1.  FPGA_bitstream_MCU.bin を USB ドライブにコピーする。  
+![flash02](../images/S2_flash_2.png)  
+1.  Thonny を起動する。
+1.  Thonny のシェルで以下のコマンドを実行する。  
     ```
     >>> import shrike                         
     >>> shrike.flash("FPGA_bitstream_MCU.bin")
     ```
-    > 確認：正常に実行されていればシェルに以下のメッセージが表示される。<br>![flash03](../images/S2_flash_3.png)<br>そして Shrike-lite の FPGA 側 LED が１秒間隔で点滅していれば成功。<br>![flash_final](../images/S2_flash_final.png)
+    > 確認：正常に実行されていればシェルに以下のメッセージが表示され、Shrike-lite の FPGA 側 LED が１秒間隔で点滅していれば成功。
+    ![flash03](../images/S2_flash_3.png)  
+    ![flash_final](../images/S2_flash_final.png)  
     
-    ※ FPGA の LED 点滅を停止する際は以下のコマンドを実行する。<br>
+    ※ FPGA の LED 点滅を停止する際は以下のコマンドを実行する。  
     ```
     >>> shrike.reset()
     ```
