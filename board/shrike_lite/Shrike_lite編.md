@@ -268,17 +268,17 @@ iverilog -v
 ![simu08](../images/S2_simu_08.png)  
 1. "Create" をクリックする。  
 ![Create](../images/S2_simuCreate.png)  
-    >確認：作成したテストベンチ名_tb.tv のファイルが生成されていれば成功。
+    >確認：作成したテストベンチ名_tb.vt のファイルが生成されていれば成功。
     ![testbenchcheck](../images/S2_TestBenchCraft.png)  
 1. 作成された vt ファイルにコーディングする。  
-(例： FPGA 側の LED を短時間で点滅させる回路設計　blink_tv.vt )  
+(例： FPGA 側の LED を短時間で点滅させる回路設計　blink_tv_tb.vt )  
 ※実機の FPGA では１秒間隔で LED を点滅させるが、テストベンチでは短時間で LED の動作確認をするため点滅間隔を短縮する。
     ```
     // Custom testbench
 
     `timescale 1ns / 1ps
 
-    module blink_tb;
+    module blink_tv_tb;
 
         // テスト対象の信号
         reg clk;
@@ -308,8 +308,8 @@ iverilog -v
         initial begin
 
             // 波形ファイルの生成
-            $dumpfile("blink_tb.vcd");
-            $dumpvars(0, blink_tb);
+            $dumpfile("blink_tv_tb.vcd");
+            $dumpvars(0, blink_tv_tb);
 
             // 初期状態
             $display("Simulation Start");
