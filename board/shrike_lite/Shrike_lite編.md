@@ -31,7 +31,7 @@
 | 0.6 | 2026/12/07 | 藤井 健 | 第 7 章、第 8 章作成 |
 | 0.7 | 2026/12/07 | 尾崎 圭祐 | 第 9 章作成 |
 | 0.8 | 2026/12/07 | 尾崎 圭祐 | 第 5 章、第 6 章、第 11 章作成 |
-| 0.8 | 2026/12/08 | 尾崎 圭祐 | 第 10 章作成 |
+| 0.9 | 2026/12/08 | 尾崎 圭祐 | 第 10 章作成 |
 ---
 
 ## 0. 概要
@@ -75,46 +75,42 @@ FPGAなどのデジタル回路を設計するために使用するハードウ�
 本章では、 Shrike-lite を使用した開発を行うために必要なツール、ドライバのインストール、インストールできたことの確認について説明する。  
 ### 1.1 ツールのインストール
 本節では、 Shrike-lite で MicroPython のプログラムを作成・編集・実行するための開発環境として、 Thonny のインストール手順を説明する。  
-1. 下記リンクより、Thonny にアクセスする。  
+なお、本手順で記載するツールは 2026/12/04 のバージョン v6.56.002 のものを記載する。  
+1. 下記リンクより、Thonny の公式サイトにアクセスし、 **Thonny のインストーラー**の最新版をダウンロードする。  
 [Thonny 公式サイト](https://thonny.org/)   
-1. **Download version 5.0.1 for Windows・Mac・Linux** から **Windows** にカーソルを合わせる。  
-![ダウンロード画面](../images/S1_DownLoad.png)  
-1. **thonny-5.0.1-x64.exe** をクリックし、インストーラーをダウンロードする。  
-![ダウンロード選択画面](../images/S1_DownLoadSelect.png)  
-1. エクスプローラーのダウンロードからダウンロードした **thonny-5.0.1-x64.exe** をダブルクリックする。  
+1. ダウンロードしたインストーラーをダブルクリックする。  
 ![インストーラー画面](../images/S1_Install.png)  
-1. 「Select Setup Install Mode」が開かれ、 **Install for me only (recommended)** をクリックする。  
+1. **Install for me only (recommended)** をクリックする。  
 ![インストール設定画面](../images/S1_InstallSet.png)  
-1. クリックすると「Set up - Thonny」が開かれ、 **Next** をクリックする。  
+1. **Next** をクリックする。  
 ![セットアップネクストクリック画面](../images/S1_Setup-Thonny.png)  
-1. 「License Agreement」が開かれ、**I accept the agreement** をクリックする。  
+1. **I accept the agreement** をクリックする。  
 ![ライセンス許諾画面](../images/S1_LicenseAgreement.png)  
 1. **Next** をクリックする。  
 ![ライセンスネクストクリック画面](../images/S1_LicenseAgreementNext.png)  
-1. 「Select Destination Location」が開かれるので、**Next** をクリックする。  
+1. **Next** をクリックする。  
 ![フォルダ場所ネクストクリック画面](../images/S1_SelectDestinationLocation.png)  
-1. 「Select Start Menu Folder」が開かれるので、**Next** をクリックする。  
+1. **Next** をクリックする。  
 ![スタートアップネクストクリック画面](../images/S1_SelectStartupMenuFolder.png)  
-1. 「Select Additional Tasks」が開かれるので、**Create a desktop icon** をクリックする。  
+1. **Create a desktop icon** をクリックする。  
 ![ショートカット作成画面](../images/S1_SelectAdditionalTasks.png)  
 1. **Next** をクリックする。  
 ![ショートカットネクストクリック画面](../images/S1_SelectAdditionalTasksNext.png)  
-1. 「Ready to Install」が開かれるので、**Install** をクリックする。  
+1. **Install** をクリックする。  
 ![インストールクリック画面](../images/S1_ReadytoInstall.png)  
-1. 「 Great success! 」が開かれるので、 Finish を押下して閉じる。  
+    >確認：Great success! が表示されると、Thonny のインストールは成功。  
+    ![インストール完了画面](../images/S1_ThonnyFinish.png)　　
+1. **Finish** を押下して閉じる。  
 ![フィニッシュ押下画面](../images/S1_Finish.png)  
-> 確認：Great success! が表示されると、Thonny のインストールは成功。  
 
 ### 1.2 ドライバのインストール
-本節ではボードで必要なドライバのインストールについて記載する。  
-なお、本ボードでは、USB CDC による通信に Windows 標準ドライバが使用されるため、専用ドライバのインストールは不要である。  
-そのため、本手順書ではインストール手順を省略する。  
+本ボードでは、USB CDC による通信に Windows 標準ドライバが使用されるため、専用ドライバのインストールは不要とする。  
 
 ### 1.3 インストールできたことの確認
 本節では、 Thonny のインストールの確認と初期設定、 Shrike-lite の接続確認、 MicroPython ファームウェアの書き込みを行い、開発環境が正常に動作することを確認する。  
 
 #### 1.3.1 Thonny のインストール確認と初期設定
-コントロールパネルを使用して、 Thonny が正常にインストールされているか確認する方法について説明する。
+コントロールパネルを使用して、 Thonny が正常にインストールされているか確認する方法と Thonny 起動時の初期設定について説明する。
 1. コントロールパネルを開く。  
 ![コントロールパネル画面](../images/S1_ControlPanel.png)  
 1. **表示方法**をクリックする。  
@@ -129,11 +125,11 @@ FPGAなどのデジタル回路を設計するために使用するハードウ�
     >確認：一覧に Thonny 5.0.1 が表示されていれば、インストールは成功。  
     ![インストール確認画面](../images/S1_ControlPanelInstallCheck.png)  
 1. Thonny を起動する。  
-1. 「Language :」 を**日本語**にする。  
+1. Language: を**日本語**にする。  
 ![初期言語設定画面](../images/S1_ThonnyLanguage.png)  
-1. 「InitialSetting :」 を **Standard** にする。  
+1. InitialSetting: を **Standard** にする。  
 ![初期設定画面](../images/S1_ThonnyInitialSetting.png)  
-1. 「Let's go!」 をクリックする。  
+1. Let's go! をクリックする。  
 ![Let'sgo!クリック画面](../images/S1_ThonnyLetsGo.png)  
     >確認：Thonny の上部メニューが日本語で表示されていれば、言語設定は成功。  
     ![設定確認画面](../images/S1_LanguageSetting.png)  
@@ -143,7 +139,7 @@ FPGAなどのデジタル回路を設計するために使用するハードウ�
 1. Shrike-lite を PC に USB 接続する。  
 1. PC が Shrike-lite を認識しているか、デバイスマネージャーを開いて確認する。  
 ![デバイスマネージャー検索画面](../images/S1_DeviceManager.png)  
-1. USB 接続前には表示されていなかったデバイスマネージャーの「ポート（ COM と LPT ）」を開き、Shrike-lite に対応する COM ポートが表示されていることを確認する。  
+1. USB 接続前には表示されていなかったデバイスマネージャーのポート（COM と LPT）を開き、Shrike-lite に対応する COM ポートが表示されていることを確認する。  
 接続前  
 ![接続前画面](../images/S1_COMLPTBefore.png)  
 接続後  
@@ -159,7 +155,7 @@ Shrike-lite で MicroPython のプログラムを実行するために必要な 
 ![RPI-RP2ドライブ画面](../images/S1_ExplorerRPIRP2.png)  
 1. ドライブを開き、 INDEX.HTM と INFO_UF2.TXT の二つのファイルがあることを確認する。
 ![BOOTSELモード確認画面](../images/S1_BOOTSELMODE.png)
-    >確認： INDEX.HTM と INFO_UF2.TXT が存在する場合、BOOTボタンを押しながらの接続は成功。  
+    >確認： INDEX.HTM と INFO_UF2.TXT が存在する場合、BOOT ボタンを押しながらの接続は成功。  
 1. 次のリンクから **Shrike 公式 GitHub** の Releases ページ にアクセスする。  
 [Shrike 公式 GitHub](https://github.com/vicharak-in/shrike/releases)  
 1. Assets から **Shrike-lite-micropython.uf2** をダウンロードする。  
@@ -174,13 +170,13 @@ Shrike-lite で MicroPython のプログラムを実行するために必要な 
 ![オプションクリック画面](../images/S1_ThonnyOption.png)  
 1. Thonny オプションの**インタプリタ**をクリックする。  
 ![インタプリタクリック画面](../images/S1_ThonnyInterpreter.png)  
-1. 「どのインタプリタを使用してコードを実行しますか？」を **MicroPython(RP2040)** を選択する。  
+1. どのインタプリタを使用してコードを実行しますか？の項目で **MicroPython(RP2040)** を選択する。  
 ![インタプリタ選択画面](../images/S1_OptionSelectCode.png)  
-1. 「ポートまたは WebREPL」を ボードの接続確認で確認した**Shrike-lite に割り当てられた COM ポート**を選択する。  
+1. ポートまたは WebREPL の項目で **Shrike-lite に割り当てられた COM ポート**を選択する。  
 ![ポート選択画面](../images/S1_PortSelect.png)  
 1. **OK** をクリックする。  
 ![オプションOKクリック画面](../images/S1_OptionOK.png)  
-    >確認：Thonny の右下に「MicroPython (RP2040)」と選択した COM ポート番号が表示されていれば、インタプリタの設定は成功。  
+    >確認：Thonny の右下に MicroPython (RP2040) と選択した COM ポート番号が表示されていれば、インタプリタの設定は成功。  
     ![インタプリタ設定確認画面](../images/S1_interpreterSetCheck.png)  
 1. 上部のタブから**ファイル**をクリックする。  
 ![ファイルクリック画面](../images/S1_FileSelect.png)  
@@ -203,12 +199,12 @@ Shrike-lite で MicroPython のプログラムを実行するために必要な 
 本節では、 REPL を使用するために必要なツールと、 Shrike-lite と PC の接続方法について説明する。  
 
 #### 2.1.1 必要なツール  
-| 使用するツール | 接続方法 |
-| ------ | ------ |
-| Thonny | USB接続 |
+| 必要なツール |
+| ------ |
+| Thonny |
 
 #### 2.1.2 接続方法
-1. Shrike-lite と PC を USB ケーブルで接続する。  
+1. Shrike-lite を PC を USB 接続する。  
 1. Thonny を起動する。  
 1. 上部のタブから**ツール**をクリックする。  
 ![ツールクリック画面](../images/S1_ThonnyTool.png)  
@@ -227,7 +223,6 @@ Shrike-lite で MicroPython のプログラムを実行するために必要な 
 
 ### 2.2 通信設定(ポート、ボーレートなど)
 本節では、 Shrike-lite と PC 間の通信に使用する設定項目について説明する。  
-REPL を使用する際は、 Thonny のインタプリタと接続先の COM ポートを適切に設定する必要がある。  
 | 設定項目 | 設定内容 |
 | ------- | ------- |
 | インタプリタ | MicroPython（RP2040）|
@@ -272,7 +267,7 @@ print("Hello Shrike-lite")
 ![ファイル保存画面](../images/S1_FileSave.png)  
 
 #### 3.1.2 ボードへのファイル転送
-1. Shrike-lite と PC を USB ケーブルで接続する。  
+1. Shrike-lite を PC を USB 接続する。  
 1. Thonny を起動する。  
 1. 上部のタブから**表示**をクリックする。  
 ![表示クリック画面](../images/S1_ThonnyDisplay.png)  
@@ -287,6 +282,7 @@ print("Hello Shrike-lite")
 1. 「/にアップロード」をクリックする。  
 ![ファイルアップロードクリック画面](../images/S1_FileUpload.png)  
     >注意：ファイルをアップロード前に必ずマイコン上で実行中のプログラムが止まっていることを確認すること。  
+    
     >確認：Thonny 左側のボード側ファイル一覧に、アップロードしたファイル名が表示されていれば、転送は成功。  
     アップロード前  
     ![アップロード前画面](../images/S1_FileUploadBefore.png)  
@@ -337,7 +333,7 @@ print("Hello Shrike-lite")
 
 ### 4.2 題材2:ボタン入力
 本節では、Shrike-lite にボタンを接続し、ボタンを押している間だけ基板上の LED が点灯するプログラムを作成する。  
-1. タクトスイッチとマイコンを接続するため、次の図のように配線する。  
+1. タクトスイッチとマイコンを接続するためにジャンパワイヤを次の図のように配線する。  
 ![タクトスイッチ配線図](../images/S1_ButtonLine.png)  
 1. Shrike-lite を PC に USB 接続する。  
 1. Thonny を起動する。  
@@ -377,7 +373,7 @@ print("Hello Shrike-lite")
 
 ### 4.3 題材3:UART出力
 本節では、タクトスイッチの押下回数をカウントし、 MicroPython の print() を使用して Thonny のシェルに表示するプログラムを作成する。  
-1. タクトスイッチとマイコンを接続するため、次の図のように配線する。  
+1. タクトスイッチとマイコンを接続するためにジャンパワイヤを次の図のように配線する。  
 ![タクトスイッチ配線図](../images/S1_ButtonLine.png)  
 1. Shrike-lite を PC に USB 接続する。  
 1. Thonny を起動する。  
@@ -469,7 +465,7 @@ Shrike-lite 基板上にある LED を使用するため、配線は不要。
 本節ではデバッガの接続について記載する。  
 なお、 Shrike-lite では ICE などのデバッグ用の機器は使用せず、それぞれのツールを用いてデバッグを行う。  
 #### 6.1.1 マイコン側
-Shrike-lite と PC を USB 接続し、 Thonny を用いたスクリプト実行や値確認を行う。   
+Shrike-lite を PC に USB 接続し、 Thonny を用いたスクリプト実行や値確認を行う。   
 #### 6.1.2 FPGA側
 Go Configure Software Hub を使用し、テストベンチによるシミュレーションの実行結果を確認する。  
 なお、Go Configure Software Hub のインストール手順や詳しい使用方法、テストベンチについては[9. FPGAの開発環境とプロジェクト作成](#9-FPGAの開発環境とプロジェクト作成)以降に記載する。  
@@ -478,7 +474,7 @@ Go Configure Software Hub を使用し、テストベンチによるシミュレ
 マイコン側では Thonny と Thonny の REPL から Python スクリプトを実行し、FPGA 側では Go Configure Software Hub を使用してシミュレーションを実行する。  
 #### 6.2.1 マイコン側 Thonny から実行
 Thonny を使用して Python スクリプトを実行する方法について説明する。  
-1. Thonny を起動し Shrike-lite と PC を接続する。  
+1. Thonny を起動し Shrike-lite を PC に USB 接続する。  
 1. Shrike-lite または PC 内のファイルから実行したい Python スクリプトのファイルをダブルクリックしコードを開く。  
 ![実行スクリプト選択](../images/S3_SelectScript.png)  
 1. 画面左上のツールバーから緑色の再生ボタン **現在のスクリプトを実行** または **F5 キー**を押下するとスクリプトが実行される。  
@@ -586,7 +582,7 @@ FPGA 内で使用される変数や PIN の状態を調べる場合、シミュ�
 | Icarus Verilog for Windows のインストール時に、セキュリティに関する警告が表示され、インストールできない | セキュリティ設定によって、インストーラーの実行がブロックされている可能性がある | 講師に確認し、必要に応じてセキュリティ設定を一時的に変更してもらう |
 | Go Configure Software Hub のインストーラーを展開するときにセキュリティに関する警告が表示され、一部ファイルがブロックされる。 | セキュリティ設定により、展開した一部ファイルが PUA (望ましくない可能性のあるアプリケーション)と認識される可能性がある。 | 存在しなくてもインストールは問題なくできるが、講師に確認し、そのまま進めてもよいか判断をしてもらう |
 | BOOT ボタンを押しながら USB 接続しても、USB ドライブとして認識されない | セキュリティ設定によって、USB デバイスへのアクセスが制限されている可能性がある | 講師に確認し、セキュリティ設定や USB デバイスの使用制限を確認してもらう |
-| Shrike-lite を USB 接続すると、「USB ドライブをスキャンして修復しますか？」と表示される | Windows が USB ドライブの FAT ファイルシステムに問題があると検出している可能性がある | そのまま使用する場合は「キャンセル」を選択する。警告が繰り返し表示される場合は、USB ドライブ内のファイルをバックアップしたうえで、エラーチェックを実施する。 |
+| Shrike-lite を PC に USB 接続すると、「USB ドライブをスキャンして修復しますか？」と表示される | Windows が USB ドライブの FAT ファイルシステムに問題があると検出している可能性がある | そのまま使用する場合は「キャンセル」を選択する。警告が繰り返し表示される場合は、USB ドライブ内のファイルをバックアップしたうえで、エラーチェックを実施する。 |
 | 誤って Raspberry Pi Pico 用の MicroPython ファームウェアを書き込んでしまった | Shrike-lite 用ではなく、Raspberry Pi Pico 用のファームウェアを書き込んでいる | [1.3.3 Shrike-専用 Micropython の書き込み ](#133-shrike-専用-micropython-の書き込み)を確認し、Shrike-lite 用の MicroPython ファームウェアを改めて書き込む |
 | マイコンを USB 接続して Thonnyを実行すると「Unable to connect to COM: could not open port 'COM': PermissionError(アクセスが拒否されました)」と表示される | Thonny 以外のアプリケーションが COM ポートに接続している可能性がある | COM ポートが接続されているアプリケーションを終了し、 Thonny を再起動する。 |
 | マイコンにアップロードしたファイルが Thonny で表示されない | マイコンと Thonny でファイル一覧の同期不良が起きている可能性がある | Thonny の上部にある赤のバックエンドをストップリスタートをクリックすることで表示される |
@@ -1087,7 +1083,7 @@ iverilog -v
 ### 10.4 bin ファイルを Shrike-lite に保存し実行する
 本節では前節で出力した bin ファイルを、実際に Shrike-lite に保存して実行していく手順を記載する。
 
-1.  Shrike-lite を PC に接続する。エクスプローラーに「USB ドライブ（D:）」が表示される。  
+1.  Shrike-lite を PC に USB 接続する。エクスプローラーに「USB ドライブ（D:）」が表示される。  
 ![flash01](../images/S2_flash_1.png)  
 1.  FPGA_bitstream_MCU.bin を USB ドライブにコピーする。  
 ![flash02](../images/S2_flash_2.png)  
