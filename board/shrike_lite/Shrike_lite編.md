@@ -33,7 +33,6 @@
 | 0.8 | 2026/12/07 | 尾崎 圭祐 | 第 5 章、第 6 章、第 11 章作成 |
 | 0.9 | 2026/12/08 | 尾崎 圭祐 | 第 10 章作成 |
 | 0.10 | 2026/12/09 | 尾崎 圭祐 | 内部レビュー指摘修正 |
-| 0.11 | 2026/12/11 | 藤井 健 | 新卒レビュー指摘修正 |
 ---
 
 ## 0. 概要
@@ -70,7 +69,7 @@ Python の文法をもとに、マイコンなどの組み込み機器でも動�
 Read-Eval-Print Loop の略称。入力したコマンドを読み込み、実行し、その結果を表示する処理を繰り返す対話型の実行環境。  
 - Verilog (ベリログ)  
 FPGAなどのデジタル回路を設計するために使用するハードウェア記述言語。  
-- RTOS (アールティーオーエス)
+- RTOS (アールティーオーエス)  
 決められた時間内に処理を確実に終えることを重視して設計された OS
 
 #### 事前準備
@@ -155,7 +154,7 @@ FPGAなどのデジタル回路を設計するために使用するハードウ�
 Shrike-lite で MicroPython のプログラムを実行するために必要な MicroPython のファームウェアを書き込む。  
 なお、本手順で記載する MicroPython のファームウェアは 2026/12/04 のバージョン v1.0.0 のものを記載する。  
 1. Shrike_lite の **BOOTボタン** を押しながら PC に USB 接続を行う。  
-    > 注意： すでに PC と USB 接続されている場合は、一度 USB を外してから再接続すること。
+    > 注意： すでに PC と USB 接続されている場合は、一度 USB を外してから再接続すること。  
 ![BOOTボタン画像](../images/S1_BOOTButton.png)  
 1. PC に **RPI-RP2** のドライブが表示される。  
 ![RPI-RP2ドライブ画面](../images/S1_ExplorerRPIRP2.png)  
@@ -316,7 +315,7 @@ print("Hello Shrike-lite")
 1. ファイル名を **main.py** として新規作成する。  
    作成方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「新規ファイルの作成と PC への保存」を参照する。  
    >注意： すでに main.py が作成されている場合は、新たに作成する必要はない。
-1. main.py に、次に記載するプログラムを記述する。
+1. main.py に、次に記載するプログラムのみを記述する。
     ```python
     from machine import Pin
     import time
@@ -347,7 +346,7 @@ print("Hello Shrike-lite")
 1. ファイル名を **main.py** として新規作成する。  
    作成方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「新規ファイルの作成と PC への保存」を参照する。  
    >注意： すでに main.py が作成されている場合は、新たに作成する必要はない。
-1. main.py に、次に記載するプログラムを記述する。
+1. main.py に、次に記載するプログラムのみを記述する。
     ```python
     from machine import Pin
     import time
@@ -388,7 +387,7 @@ print("Hello Shrike-lite")
 1. ファイル名を **main.py** として新規作成する。  
    作成方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「新規ファイルの作成と PC への保存」を参照する。  
    >注意： すでに main.py が作成されている場合は、新たに作成する必要はない。
-1. main.py に、次に記載するプログラムを記述する。
+1. main.py に、次に記載するプログラムのみを記述する。
     ```python
     from machine import Pin
     import time
@@ -430,7 +429,7 @@ Shrike-lite 基板上にある LED を使用するため、配線は不要。
 1. ファイル名を **main.py** として新規作成する。  
    作成方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「新規ファイルの作成と PC への保存」を参照する。  
    >注意： すでに main.py が作成されている場合は、新たに作成する必要はない。
-1. main.py に、次に記載するプログラムを記述する。  
+1. main.py に、次に記載するプログラムのみを記述する。  
     ```python
     from machine import Pin, Timer
 
@@ -472,8 +471,7 @@ Shrike-lite 基板上にある LED を使用するため、配線は不要。
 ただし、 Shrike-lite の機能を使用しない Python 単体の実行確認は可能である。  
 また、マイコン側と FPGA 側ではデバッグ手法が異なるので分けて説明する。  
 ### 6.1 デバッガの接続(配線図・写真)
-本節ではデバッガの接続について記載する。  
-なお、 Shrike-lite では ICE などのデバッグ用の機器は使用せず、それぞれのツールを用いてデバッグを行う。  
+Shrike-lite では ICE などのデバッグ用の機器は使用せず、それぞれのツールを用いてデバッグを行うため、デバッガの接続は不要である。  
 #### 6.1.1 マイコン側
 Shrike-lite を PC に USB 接続し、 Thonny を用いたスクリプト実行や値確認を行う。   
 #### 6.1.2 FPGA側
@@ -735,7 +733,7 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
     ![Download](../images/S2_InstallerDownload.png)  
 1. ダウンロードした zip ファイルを右クリックする。  
 ![zipRightClick](../images/S2_ZipRightClick.png)  
-1. すべて展開をクリックする。
+1. すべて展開をクリックする。  
 ![zipfileOpen](../images/S2_ZipOpen.png)  
 1. 任意の展開先を選択する。  
 ![FileLocate](../images/S2_FileLocate.png)  
@@ -768,7 +766,7 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
 本節では、Go Configure Software Hub 内で FPGA 用の回路データの開発環境を作成する手順について説明する。SLG47910 は、Renesas が開発・提供する ForgeFPGA シリーズに属する FPGA の１つであり、ユーザーが設計したデジタル回路をハードウェアとして実装・動作させることができる。  
 
 1. Go Configure Software Hub を起動する。  
-1. 画面左側の **Products** をクリックする。
+1. 画面左側の **Products** をクリックする。  
 ![SLG02](../images/S2_SLG_02.PNG)  
 1. 画面右上のメニュー **All families** をクリックする。  
 ![ALLfamilies](../images/S2_ALLfamilies.png)  
@@ -824,7 +822,7 @@ Icarus Verilog は Verilog コード用のコンパイラ＆シミュレータ�
 1. ダウンロードしたインストーラをダブルクリックする。  
 ![VerilogInstaller](../images/S2_VerilogInstaller.png)  
     >注意：インストーラーをダブルクリックすると、 Windows の 「ユーザーアカウント制御 (UAC) 」による警告が表示されるため、講師に報告し、ユーザー名とパスワードを入力する。  
-1. 利用規約 "License Agreement" が表示され、"I accept the agreement" を選択する。
+1. 利用規約 "License Agreement" が表示され、"I accept the agreement" を選択する。  
 ![icarus03](../images/S2_verilog_03.png)  
 1. Next をクリックする。  
 ![icarusnext](../images/S2_VerilogLicenseNext.png)  
@@ -844,7 +842,7 @@ Icarus Verilog は Verilog コード用のコンパイラ＆シミュレータ�
 ![icarusSelectTasks](../images/S2_verilogSelectTasks.png)  
 1. Install をクリックする。  
 ![icarus09](../images/S2_verilog_09.png)  
-1. インストール処理が終了すると、以下の画面が表示されるので "Finish" を押下して閉じる。
+1. インストール処理が終了すると、以下の画面が表示されるので "Finish" を押下して閉じる。  
 ![icarus_10](../images/S2_verilog_10.png)  
 > 確認：PowerShell を管理者権限で開いて次のコマンドを実行し、 Icarus Verilog のバージョンが表示されれば成功
 ```
@@ -980,7 +978,7 @@ iverilog -v
 ![simu08](../images/S2_simu_08.png)  
 1. "Create" をクリックする。  
 ![Create](../images/S2_simuCreate.png)  
-    >確認：作成したテストベンチ名_tb.vt のファイルが生成されていれば成功。
+    >確認：作成したテストベンチ名_tb.vt のファイルが生成されていれば成功。　　
     ![testbenchcheck](../images/S2_TestBenchCraft.png)  
 1. 作成された vt ファイルにコーディングする。  
 (例： FPGA 側の LED を短時間で点滅させる回路設計　blink_tv_tb.vt )  
@@ -1086,8 +1084,6 @@ iverilog -v
             └── bitstream/
                 └── FPGA_bitstream_MCU.bin
     ```
-    例）Location = C:\Sample_Project の場合  
-    "C:\Sample_Project\ffpga\build\bitstream\FPGA_bitstream_MCU.bin"  
     ![bin03](../images/S2_bin_3.PNG)  
 
 ### 10.4 bin ファイルを Shrike-lite に保存し実行する
@@ -1128,7 +1124,7 @@ Shrike-lite ではマイコン側の GPIO14,15 と FPGA 側の GPIO18,17 は信�
 1. ファイル名を **main.py** として  新規作成する。
    作成方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)「新規ファイルの作成と PC への保存」を参照する。  
    >注意： すでに main.py が作成されている場合は、新たに作成する必要はない。
-1. main.py に、次に記載するプログラムを記述する。  
+1. main.py に、次に記載するプログラムのみを記述する。  
     ```python 
     import shrike
     from machine import Pin
@@ -1218,12 +1214,12 @@ Shrike-lite ではマイコン側の GPIO14,15 と FPGA 側の GPIO18,17 は信�
    ![変数表示](../images/S3_IOPanel.png)   
 1. 記述した main.v から bin ファイルを生成する。  
   bin ファイルの作成方法は[10.3 回路データ (.bin) の作り方](#103-回路データ-bin-の作り方) を参照する。  
-    >注意： WARNING が表示されるが、外部接続するタクトスイッチに対応する PIN が未割り当てとして表示されることによるものであり、今回の構成では問題なし。
+    >注意： WARNING が表示されるが、外部接続するタクトスイッチに対応する PIN が未割り当てとして表示されることによるものであり、今回の構成では問題なし。  
 1. 作成した bin ファイルは Shrike-lite 上へ移動する。  
 1. Thonny 下部のシェルで Ctrl キー + D キーを押下し、ボードの再起動をする。  
 > 確認：ボタンを押すとFPGA側のLEDの点滅速度が変わることを確認できれば成功  
 ![LED点滅速度変動](../images/S3_LED点滅速度変動.png)    
-> 注意：プログラムを停止する場合は、 Thonny 下部のシェルをクリックし、Ctrl キー + C キーを押下する。
+> 注意：プログラムを停止する場合は、 Thonny 下部のシェルをクリックし、Ctrl キー + C キーを押下する。  
 
 <!--
   記述ルール(書きぶりを全章でそろえる)
