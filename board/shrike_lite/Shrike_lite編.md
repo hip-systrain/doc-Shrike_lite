@@ -856,7 +856,7 @@ iverilog -v
 1. Go Configure Software Hub を開く。  
 1. プロジェクトを作成する。  
     作成方法は[9.3 SLG47910のプロジェクトの作り方](#93-slg47910のプロジェクトの作り方)を参照する。  
-    >注意：すでにプロジェクト作成しているのであれば、作成したプロジェクトを開く。  
+    >注意：すでにプロジェクト作成しているのであれば、Open my file を押下して作成した Forge FPGA Project File を開く。  
     ![vファイル作成01](../images/S2_v_01.png)  
 1. 画面上部にある "FPGA Editor" を押下する。  
 ![vファイル作成02](../images/S2_v_02.PNG)  
@@ -864,7 +864,7 @@ iverilog -v
 ![SorcesCustom](../images/S2_verilogSorcesCustom.png)  
 1. New Custom Module をクリックする。  
 ![vファイル作成03](../images/S2_v_03.PNG)  
-1. v ファイルの名前を入力する。  
+1. 任意のファイル名を入力する。  
 ![vファイル作成04](../images/S2_v_04.png)  
 1. Create を押下する。  
 ![FileCreate](../images/S2_verilogFileCreate.png)  
@@ -874,12 +874,14 @@ iverilog -v
 #### 10.1.3 v ファイル上のピン名と FPGA のピンを対応させる手順
 本節では v ファイルのコーディングで作成した Verilog 信号を FPGA の物理ピンに対応させるための手順を記載する。  
 1. Go Configure Software Hub を開く。
-1. [9.3 SLG47910のプロジェクトの作り方](#93-SLG47910のプロジェクトの作り方)で作成したプロジェクトの GUI 開発画面を開く。  
-![vファイル作成01](../images/S2_v_01.png)  
+1. プロジェクトを作成する。  
+    作成方法は[9.3 SLG47910のプロジェクトの作り方](#93-slg47910のプロジェクトの作り方)を参照する。  
+    >注意：すでにプロジェクト作成しているのであれば、Open my file を押下して作成した Forge FPGA Project File を開く。  
+    ![vファイル作成01](../images/S2_v_01.png)  
 1. 画面上部にある "FPGA Editor" を押下する。  
 ![vファイル作成02](../images/S2_v_02.PNG)  
 1. 画面の上部にある "I/O Planner" を押下する。  
-![pin01](../images/S2_pin_1.png)  
+![pin01](../images/S2_IOPlanner.png)  
 1. FPGA 側の割り当てたいピンを設定する。  
 ![pinset](../images/S2_PinSet.png)  
 1. 設定後、画面左上の "Save All" を押下して保存する。  
@@ -901,7 +903,7 @@ iverilog -v
     ![vファイル作成01](../images/S2_v_01.png)  
 1. 画面上部にある FPGA Editor を押下する。  
 ![vファイル作成02](../images/S2_v_02.PNG)  
-1. 画面上部にあるメニューから Options をクリックする。
+1. 画面上部にあるメニューから Options をクリックする。  
 ![alt text](../images/S2_simu_Options.png)  
 1. Settings をクリックする。  
 ![simu01](../images/S2_simu_01.PNG)  
@@ -1122,11 +1124,11 @@ iverilog -v
 ![simu09](../images/S2_simu_09.PNG)  
 1. 作成したテストベンチを選択する。  
 ![simu10](../images/S2_simu_10.png)  
-1. Simulate を押下する。  
+1. Simulate を押下して GTKWave を起動する。  
 ![simuCraft](../images/S2_simuCraft.png)  
     >確認：正常に実行され構文エラーがなければ GTKWave が自動的に起動する。　　
-    ![simu11](../images/S2_simu_11.png)　　
-1. GTKWave を用いて波形確認を行うため、画面左上のテストベンチ（blink_tb）をクリックする。  
+    ![simu11](../images/S2_simu_11.png)  
+1. GTKWave を用いて波形確認を行うため、画面左上のテストベンチ（blink_tv_tb）をクリックする。  
 ![simu12](../images/S2_simu_12.PNG)  
 1. 信号一覧にある clk をダブルクリックするとclk（クロック）の波形を確認できるようになる。  
 ![simu13](../images/S2_simu_13.png)  
@@ -1136,23 +1138,9 @@ iverilog -v
 ![simu15](../images/S2_simu_15.PNG)  
     > 確認：LED 出力の波形が 100ns 周期で反転することを確認できれば成功。  
     ![simu16](../images/S2_simu_16.png)  
-1. 左下にある Synthesize をクリックする。  
-![bin01](../images/S2_bin_1.PNG)  
-    > 確認：正常に終了すると✅マークが表示される。  
-    ![binsave](../images/S2_binSave.png)  
-1. その下の "Generate Bitstream" をクリックする。  
-![bin02](../images/S2_bin_2.PNG)  
-    >確認：正常に終了すると✅マークが表示される。  
-    ![binbit](../images/S2_binBit.png)  
-1. [9.3 SLG47910のプロジェクトの作り方](#93-SLG47910のプロジェクトの作り方)の手順 8 で指定した、プロジェクトの保存場所（Location）の以下のパスに FPGA_bitstream_MCU.bin が生成されていることを確認する。  
-    ```
-    ffpga/
-    └── build/
-            └── bitstream/
-                └── FPGA_bitstream_MCU.bin
-    ```
-    >確認：FPGA_bitstream_MCU.bin が生成されていれば成功。
-    ![bin03](../images/S2_bin_3.PNG)  
+1. GTKWave を閉じる。  
+1. [10.3 回路データ (.bin) の作り方](#103-回路データ-bin-の作り方)の手順 6 ~ 8 を参照して bin ファイルを作成する。  
+1. Shrike-lite を PC に USB 接続する。  
 1. [10.4 bin ファイルを Shrike-lite に保存し実行する](#104-bin-ファイルを-shrike-lite-に保存し実行する)を参照に Shrike-lite に bin ファイルを保存する。  
 1.  Thonny を起動する。
 1.  Thonny のシェルで以下のコマンドを実行する。  
@@ -1164,7 +1152,7 @@ iverilog -v
     ![flash03](../images/S2_flash_3.png)  
     ![flash_final](../images/S2_flash_final.png)  
     
-    ※ FPGA の LED 点滅を停止する際は以下のコマンドを実行する。  
+    >注意： FPGA の LED 点滅を停止する際は以下のコマンドを実行する。  
     ```
     >>> shrike.reset()
     ```
