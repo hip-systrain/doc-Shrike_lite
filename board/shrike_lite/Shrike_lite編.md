@@ -81,7 +81,7 @@ FPGAなどのデジタル回路を設計するために使用するハードウ�
 本章では、 Shrike-lite を使用した開発を行うために必要なツール、ドライバのインストール、インストールできたことの確認について説明する。  
 ### 1.1 ツールのインストール
 本節では、 Shrike-lite で MicroPython のプログラムを作成・編集・実行するための開発環境として、 Thonny のインストール手順を説明する。  
-なお、本手順で記載するツールは 2026/12/04 のバージョン v6.56.002 のものを記載する。  
+なお、本手順で記載するツールは 2026/12/04 のバージョン 5.0.1 のものを記載する。  
 1. 下記リンクより、Thonny の公式サイトにアクセスし、 Thonny のインストーラーの最新版をダウンロードする。  
 [Thonny 公式サイト](https://thonny.org/)   
 1. ダウンロードしたインストーラーをダブルクリックする。  
@@ -222,7 +222,7 @@ Shrike-lite で MicroPython のプログラムを実行するために必要な 
 1. Thonny のインタプリタが「 MicroPython (RP2040) 」に設定されていることを確認する。  
 ![インタプリタ選択画面](../images/S1_OptionSelectCode.png)  
 1. 接続先のポートが　Shrike-lite　に対応する COM ポートになっていることを確認する。  
-対応する COM ポートの確認は[1.3 インストールできたことの確認](#13-インストールできたことの確認)の「ボードの接続確認」を参照。  
+対応する COM ポートの確認は[1.3.2 ボードの接続確認](#132-ボードの接続確認)を参照。  
 ![ポート選択画面](../images/S1_PortSelect.png)  
   >確認：Thonny のシェルに「>>>」が表示されていれば、Shrike-lite との接続は成功。  
   ![接続確認画面](../images/S1_ConnectCheck.png)  
@@ -283,7 +283,7 @@ print("Hello Shrike-lite")
     >確認：Thonny の左側に「ファイル」パネルが表示されていれば成功。  
     ![ファイル設定確認画面](../images/S1_ThonnyFileSetting.png)  
 1. 接続先のポートが Shrike-lite に対応する COM ポートになっていることを確認する。  
-   接続方法は [2.1 使用するツールと接続方法](#21-使用するツールと接続方法)の「接続方法」を参照  
+   接続方法は [2.1.2 接続方法](#212-接続方法)を参照  
 1. PC 側のファイル一覧から、ボードに保存する Python ファイルを右クリックする。  
 ![作成ファイルクリック画面](../images/S1_CraftFileClick.png)  
 1. 「/にアップロード」をクリックする。  
@@ -315,7 +315,7 @@ print("Hello Shrike-lite")
 1. Shrike-lite を PC に USB 接続する。  
 1. Thonny を起動する。  
 1. ファイル名を main.py として新規作成する。  
-   作成方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「新規ファイルの作成と PC への保存」を参照する。  
+   作成方法は[3.1.1 新規ファイルの作成と PC への保存](#311-新規ファイルの作成と-pc-への保存)を参照する。  
    >注意： すでに main.py が作成されている場合は、新たに作成する必要はない。
 1. main.py に、次に記載するプログラムのみを記述する。
     ```python
@@ -333,7 +333,7 @@ print("Hello Shrike-lite")
         time.sleep(0.5)    # 0.5 秒待機
     ```
 1. 記述した main.py を Shrike-lite のボード上に保存する。  
-   保存方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「ボードへのファイル転送」を参照する。  
+   保存方法は[3.1.2 ボードへのファイル転送](#312-ボードへのファイル転送)を参照する。  
 1. Thonny 下部のシェルで Ctrl キー + D キーを押下し、ボードの再起動をする。  
     >確認：Shrike-lite 基板上の LED が 0.5 秒間隔で点灯・消灯を繰り返していれば成功。  
     ![LED箇所画像](../images/S1_LED.png)  
@@ -346,7 +346,7 @@ print("Hello Shrike-lite")
 1. Shrike-lite を PC に USB 接続する。  
 1. Thonny を起動する。  
 1. ファイル名を main.py として新規作成する。  
-   作成方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「新規ファイルの作成と PC への保存」を参照する。  
+   作成方法は[3.1.1 新規ファイルの作成と PC への保存](#311-新規ファイルの作成と-pc-への保存)を参照する。  
    >注意： すでに main.py が作成されている場合は、新たに作成する必要はない。
 1. main.py に、次に記載するプログラムのみを記述する。
     ```python
@@ -374,7 +374,7 @@ print("Hello Shrike-lite")
         time.sleep(0.05)
     ```
 1. 記述した main.py を Shrike-lite のボード上に保存する。  
-   保存方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「ボードへのファイル転送」を参照する。  
+   保存方法は[3.1.2 ボードへのファイル転送](#312-ボードへのファイル転送)を参照する。  
 1. Thonny 下部のシェルで Ctrl キー + D キーを押下し、ボードの再起動をする。  
     >確認：ボタンを押下している間、 Shrike-lite 基板上の LED が点灯していれば成功。  
     ![LED箇所画像](../images/S1_LED.png)  
@@ -387,7 +387,7 @@ print("Hello Shrike-lite")
 1. Shrike-lite を PC に USB 接続する。  
 1. Thonny を起動する。  
 1. ファイル名を main.py として新規作成する。  
-   作成方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「新規ファイルの作成と PC への保存」を参照する。  
+   作成方法は[3.1.1 新規ファイルの作成と PC への保存](#311-新規ファイルの作成と-pc-への保存)を参照する。  
    >注意： すでに main.py が作成されている場合は、新たに作成する必要はない。
 1. main.py に、次に記載するプログラムのみを記述する。
     ```python
@@ -417,7 +417,7 @@ print("Hello Shrike-lite")
         before = current
     ```
 1. 記述した main.py を Shrike-lite のボード上に保存する。  
-   保存方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「ボードへのファイル転送」を参照する。  
+   保存方法は[3.1.2 ボードへのファイル転送](#312-ボードへのファイル転送)を参照する。  
 1. Thonny 下部のシェルで Ctrl キー + D キーを押下し、ボードの再起動をする。  
     >確認： Thonny のシェルにボタンを押下した回数が表示されれば成功。  
     ![押下回数確認画面](../images/S1_Theme3.png)  
@@ -429,7 +429,7 @@ Shrike-lite 基板上にある LED を使用するため、配線は不要。
 1. Shrike-lite を PC に USB 接続する。  
 1. Thonny を起動する。  
 1. ファイル名を main.py として新規作成する。  
-   作成方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「新規ファイルの作成と PC への保存」を参照する。  
+   作成方法は[3.1.1 新規ファイルの作成と PC への保存](#311-新規ファイルの作成と-pc-への保存)を参照する。  
    >注意： すでに main.py が作成されている場合は、新たに作成する必要はない。
 1. main.py に、次に記載するプログラムのみを記述する。  
     ```python
@@ -451,7 +451,7 @@ Shrike-lite 基板上にある LED を使用するため、配線は不要。
             callback=timer_callback)    # 割り込み時に実行する関数を指定
     ```
 1. 記述した main.py を Shrike-lite のボード上に保存する。  
-   保存方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「ボードへのファイル転送」を参照する。  
+   保存方法は[3.1.2 ボードへのファイル転送](#312-ボードへのファイル転送)を参照する。  
 1. Thonny 下部のシェルで Ctrl キー + D キーを押下し、ボードの再起動をする。  
     >確認：プログラムを実行し、 Shrike-lite 基板上の LED が 1 秒間隔で点灯・消灯を繰り返していれば成功。  
     ![LED箇所画像](../images/S1_LED.png)  
@@ -672,33 +672,33 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
 ![Renesas01](../images/S2_renesas_01.PNG)  
 1. 画面右側にある「今すぐご登録ください。」を押下する。  
 ![Renesas02](../images/S2_renesas_02.PNG)
-1. アカウントの登録画面が開かれ、言語の設定項目で日本語を選択する。  
+1. アカウントの登録画面が開かれ、言語の設定項目で「日本語」を選択する。  
 ![RenesasLanguage](../images/S2_renesasJapaneseSetting.png)  
-1. メールアドレスに研修用の Gmail を入力する。  
+1. メールアドレスに「研修用の Gmail」 を入力する。  
 ![RenesasMailAddress](../images/S2_renesasMailAddress.png)  
-1. メールアドレス(確認)は先ほど入力したものと同じ研修用の Gmail を入力する。  
+1. メールアドレス(確認)は「先ほど入力したものと同じ研修用の Gmail」 を入力する。  
 ![RenesasMailAddress2](../images/S2_renesasMailAddress2.png)  
-1. パスワード要件を満たす任意のパスワードを入力する。  
+1. パスワード要件を満たす「任意のパスワード」を入力する。  
 ![RenesasPassWord](../images/S2_renesasPassWord.png)  
-1. パスワードの確認欄に、先ほど入力したものと同じパスワードを入力する。  
+1. パスワードの確認欄に、「先ほど入力したものと同じパスワード」を入力する。  
 ![RenesasPassWord2](../images/S2_renesasPassWord2.png)  
-1. 姓に自身の苗字を日本語で入力する。  
+1. 姓に「自身の苗字を日本語」で入力する。  
 ![RenesasLastName](../images/S2_renesasLastName.png)  
-1. 名に自身の名前を日本語で入力する。  
+1. 名に「自身の名前を日本語」で入力する。  
 ![RenesasFirstName](../images/S2_renesasFirstName.png)    
-1. 会社名に株式会社ヒップを入力する。  
+1. 会社名に「株式会社ヒップ」を入力する。  
 ![RenesasCompanyName](../images/S2_renesasCompanyName.png)    
-1. 職種の項目で該当なしを選択する。  
+1. 職種の項目で「該当なし」を選択する。  
 ![RenesasJobName](../images/S2_renesasJobName.png)  
-1. Distributor Preference でその他を選択する。  
+1. Distributor Preference で「その他」を選択する。  
 ![renesasDistributorPreference](../images/S2_renesasDistributorPreference.png)  
-1. 国/地域の項目で日本を選択する。  
+1. 国/地域の項目で「日本」を選択する。  
 ![RenesasCountry](../images/S2_renesasCountry.png)  
-1. 郵便番号に 2200003 を入力する
+1. 郵便番号に 「2200003」 を入力する
 ![RenesasPostalCode](../images/S2_renesasPostalCode.png)  
-1. 都道府県の項目で神奈川県を選択する。  
+1. 都道府県の項目で「神奈川県」を選択する。  
 ![RenesasPrefecture](../images/S2_renesasPrefecture.png)  
-1. 市区に横浜市西区を入力する。
+1. 市区に「横浜市西区」を入力する。
 ![RenesasCity](../images/S2_renesasCity.png)  
 1. 「サイトポリシー、プライバシーポリシー、及び輸出管理法や関連規則に同意いたします。」にチェックを入れる。
 ![RenesasPolicy](../images/S2_renesasPolicy.png)  
@@ -956,13 +956,21 @@ iverilog -v
     ![vファイル作成01](../images/S2_v_01.png)  
 1. 画面上部にある FPGA Editor を押下する。  
 ![vファイル作成02](../images/S2_v_02.PNG)  
-1. ファイルを新規作成する。
+1. ファイルを新規作成する。  
    作成方法は[10.1.2 SLG47910 プロジェクト内で v ファイルを作成](#1012-slg47910-プロジェクト内で-v-ファイルを作成)を参照する。 
-1. 作成したファイルにプログラムを記述する。 
-1. 左下にある Synthesize をクリックする。  
-![bin01](../images/S2_bin_1.PNG)  
-    > 注意：なにもプログラムを記述せずに Synthesize をクリックするとエラーになるため、何か記述してからクリックすること。
+1. 作成したファイルにプログラムを記述する。   
+    例) 出力信号 Y を常に HIGH（1）に設定
+    ```
+    module test (
+        output wire Y
+    );
 
+    assign Y = 1'b1;
+
+    endmodule
+    ```
+1. 左下にある Synthesize をクリックする。  
+![bin01](../images/S2_bin_1.PNG) 
     > 確認：正常に終了すると✅マークが表示される。  
     ![binsave](../images/S2_binSave.png)  
 1. その下の "Generate Bitstream" をクリックする。  
@@ -1172,7 +1180,7 @@ Shrike-lite ではマイコン側の GPIO14,15 と FPGA 側の GPIO18,17 は信�
 1. Shrike-lite を PC に USB 接続する。  
 1. Thonny を起動する。  
 1. ファイル名を main.py として  新規作成する。
-   作成方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)「新規ファイルの作成と PC への保存」を参照する。  
+   作成方法は[3.1.1 新規ファイルの作成と PC への保存](#311-新規ファイルの作成と-pc-への保存)を参照する。  
    >注意： すでに main.py が作成されている場合は、新たに作成する必要はない。
 1. main.py に、次に記載するプログラムのみを記述する。  
     ```python 
@@ -1210,7 +1218,7 @@ Shrike-lite ではマイコン側の GPIO14,15 と FPGA 側の GPIO18,17 は信�
                     time.sleep_ms(10)
     ```  
 1. 記述した main.py を Shrike-lite のボード上に保存する。  
-   保存方法は[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の「ボードへのファイル転送」を参照する。　　
+   保存方法は[3.1.2 ボードへのファイル転送](#312-ボードへのファイル転送)を参照する。　　
 1. Go Configure Software Hub を起動する。  
 1. 画面上部にある "FPGA Editor" を押下する。  
 1. ファイル名を main.v として新規作成する。
