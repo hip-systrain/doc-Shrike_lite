@@ -12,7 +12,7 @@
 |---|---|
 | 対象ボード | Shrike-lite |
 | 開発言語 | Python (MicroPython) |
-| IDE・ツール | Thonny 5.0.1 |
+| IDE・ツール | Thonny v5.0.1 |
 | | Go Configure Software Hub  v6.56.002 |
 | | Icarus Verilog v12-20220611 |
 | SDK・ライブラリ | Shrike MicroPython v1.26.0-preview |
@@ -154,7 +154,7 @@ FPGAなどのデジタル回路を設計するために使用するハードウ�
 
 #### 1.3.3 Shrike 専用 MicroPython の書き込み
 Shrike-lite で MicroPython のプログラムを実行するために必要な MicroPython のファームウェアを書き込む。  
-なお、本手順で記載する MicroPython のファームウェアは 2026/12/04 のバージョン v1.0.0 のものを記載する。  
+なお、本手順で記載する MicroPython のファームウェアは 2026/12/04 のバージョン 1.0.0 のものを記載する。  
 1. Shrike_lite の **BOOTボタン** を押しながら PC に USB 接続を行う。  
     > 注意： すでに PC と USB 接続されている場合は、一度 USB を外してから再接続すること。  
 ![BOOTボタン画像](../images/S1_BOOTButton.png)  
@@ -721,7 +721,7 @@ Shrike-lite の FPGA(SLG47910) には 50MHz の発振器が内蔵されている
 
 #### 9.2.2 Go Configure Software Hub のインストール手順  
 本項では、Renesas 公式サイトから Go Configure Software Hub のインストーラーをダウンロードし、PC にインストールする手順について説明する。  
-なお、本手順で記載するツールは 2026/12/04 のバージョン v6.56.002 のものを記載する。  
+なお、本手順で記載するツールは 2026/12/04 のバージョン 6.56.002 のものを記載する。  
 1. 下記リンクから Renesas 公式の Go Configure Software Hub のダウンロード用ページを開く。  
 [Renesas 公式 Go Configure Software Hub ダウンロードページ](https://www.renesas.com/ja/software-tool/go-configure-software-hub)  
 1. ダウンロードから Go Configure Software Hub v6.56.002 for Windows (64-bit) をクリックする。  
@@ -815,7 +815,7 @@ v ファイルは主に Verilog HDL（Verilog 用のハードウェア記述言�
 
 #### 10.1.1 Icarus Verilog のインストール手順
 本項では、回路データの開発に必要な v ファイルのコーディング、コンパイルおよびシミュレーションを Go Configure 上で行うため、Icarus Verilog のインストール手順を記載する。  
-なお、本手順で記載するツールは 2026/12/04 のバージョン v12-20220611 のものを記載する。
+なお、本手順で記載するツールは 2026/12/04 のバージョン 12-20220611 のものを記載する。
 Icarus Verilog は Verilog コード用のコンパイラ＆シミュレータであり、Go Configure 上でのシミュレーション時に要する。  
 1. 下記リンクより、Icarus Verilog の公式サイトにアクセスする。  
 [Icarus Verilog の公式サイト](https://bleyer.org/icarus/)  
