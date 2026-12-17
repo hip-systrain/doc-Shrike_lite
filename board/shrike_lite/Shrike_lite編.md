@@ -846,12 +846,12 @@ Icarus Verilog は Verilog コード用のコンパイラ＆シミュレータ�
 1. Install をクリックする。  
 ![icarus09](../images/S2_verilog_09.png)  
 1. インストール処理が終了すると、以下の画面が表示されるので "Finish" を押下して閉じる。  
-![icarus_10](../images/S2_verilog_10.png)  
-> 確認：PowerShell を管理者権限で開いて次のコマンドを実行し、 Icarus Verilog のバージョンが表示されれば成功
-```
-iverilog -v
-```
-![icarus_final](../images/S2_verilog_final.png)
+    ![icarus_10](../images/S2_verilog_10.png)  
+    > 確認：PowerShell を管理者権限で開いて次のコマンドを実行し、 Icarus Verilog のバージョンが表示されれば成功
+    ```
+    iverilog -v
+    ```
+    ![icarus_final](../images/S2_verilog_final.png)
 
 #### 10.1.2 SLG47910 プロジェクト内で v ファイルを作成
 1. Go Configure Software Hub を開く。  
@@ -960,7 +960,7 @@ iverilog -v
    作成方法は[10.1.2 SLG47910 プロジェクト内で v ファイルを作成](#1012-slg47910-プロジェクト内で-v-ファイルを作成)を参照する。 
 1. 作成したファイルにプログラムを記述する。   
     例) 出力信号 Y を常に HIGH（1）に設定
-    ```
+    ```verilog
     module test (
         output wire Y
     );
@@ -1010,7 +1010,7 @@ iverilog -v
    作成方法は[10.1.2 SLG47910 プロジェクト内で v ファイルを作成](#1012-slg47910-プロジェクト内で-v-ファイルを作成)を参照する。 
    >注意： すでに blink.v が作成されている場合は、新たに作成する必要はない。
 1. blink.v に、次に記載するプログラムのみを記述する。  
-    ``` 
+    ```verilog
     (* top *)
     module blink #(
         parameter HALF_PERIOD_CYCLES = 50_000_000
@@ -1069,7 +1069,7 @@ iverilog -v
     作成方法は[10.2.2 テストベンチの作り方](#1022-テストベンチの作り方)を参照する。 
    >注意： すでに blink_tv_tb.vt が作成されている場合は、新たに作成する必要はない。
 1. blink_tb_tv.vt に、次に記載するプログラムのみを記述する。  
-    ```
+    ```verilog
     // Custom testbench
 
     `timescale 1ns / 1ps
@@ -1153,7 +1153,7 @@ iverilog -v
 1. [10.4 bin ファイルを Shrike-lite に保存し実行する](#104-bin-ファイルを-shrike-lite-に保存し実行する)を参照して Shrike-lite に bin ファイルを保存する。  
 1.  Thonny を起動する。
 1.  Thonny のシェルで以下のコマンドを実行する。  
-    ```
+    ```python
     >>> import shrike                         
     >>> shrike.flash("FPGA_bitstream_MCU.bin")
     ```
@@ -1162,7 +1162,7 @@ iverilog -v
     ![flash_final](../images/S2_flash_final.png)  
     
     >注意： FPGA の LED 点滅を停止する際は以下のコマンドを実行する。  
-    ```
+    ```python
     >>> shrike.reset()
     ```
 
